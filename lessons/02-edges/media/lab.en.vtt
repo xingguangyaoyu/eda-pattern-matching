@@ -1,0 +1,38 @@
+WEBVTT
+
+w01-1
+00:00:00.600 --> 00:00:10.750
+This is the lab. On the left, the source example's five rectangles; on the right, the counts, per-layer statistics and all 20 edge records.
+
+w02-1
+00:00:11.550 --> 00:00:19.700
+Click A: its four records are drawn thicker and highlighted in the table. Click a row, and only that edge lights up.
+
+w03-1
+00:00:20.500 --> 00:00:28.750
+Press Restart, then Step: one edge. Each press appends one record, and the pseudocode highlights the current line.
+
+w04-1
+00:00:29.550 --> 00:00:39.300
+Step: one shape finishes a whole rectangle at a time; the counts add up by layer. Shapes not yet processed are dashed.
+
+w05-1
+00:00:40.100 --> 00:00:49.150
+Move A right with the arrow keys: all four endpoints change, but lengths, area and the count do not, and the note says why.
+
+w06-1
+00:00:49.950 --> 00:00:58.900
+Set x1 equal to x0 and press Apply: zero width, so the edit is rejected and the layout is kept.
+
+w07-1
+00:00:59.700 --> 00:01:08.650
+Move V to M1: the M1 group becomes 16. Then hide M1: the visible and full counts are shown separately; no data is deleted.
+
+w08-1
+00:01:09.450 --> 00:01:21.400
+The comparison table lists geometric dedup, the 4 × n formula and the union perimeter, each labelled as not this lesson's output. Snapshots compare before and after.
+
+w09-1
+00:01:22.200 --> 00:01:29.950
+Finally, online Python: the records your all_edges returns are drawn and compared with the reference one by one.
+

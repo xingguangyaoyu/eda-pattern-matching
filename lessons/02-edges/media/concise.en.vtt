@@ -1,0 +1,146 @@
+WEBVTT
+
+k01-1
+00:00:00.600 --> 00:00:07.350
+This lesson: split axis-aligned rectangles into edge records, then count shapes, layers and geometry.
+
+k01-2
+00:00:07.350 --> 00:00:15.200
+It is the first step of pattern matching. The width, spacing and enclosure checks that follow all compare these edges.
+
+k02-1
+00:00:16.000 --> 00:00:28.550
+Input: a list of rectangles, each with a unique id, a layer name, and integer coordinates with x0 < x1 and y0 < y1, y pointing up.
+
+k02-2
+00:00:28.550 --> 00:00:37.400
+Output: four edge records per rectangle, plus counts by shape and by layer, and widths, heights, areas and perimeters.
+
+k02-3
+00:00:37.400 --> 00:00:46.050
+Zero width or height, reversed bounds, fractions, duplicate ids: all are errors, never silently fixed.
+
+k03-1
+00:00:46.850 --> 00:00:53.200
+A record holds the owner id, the layer, the side, H or V, two endpoints and the length.
+
+k03-2
+00:00:53.200 --> 00:01:04.950
+H means both endpoints share y, written left to right; V means they share x, written bottom to top. For example A's bottom: (2, 2) to (10, 2).
+
+k04-1
+00:01:05.750 --> 00:01:11.800
+A is on M1, from (2, 2) to (10, 6): width 8, height 4.
+
+k04-2
+00:01:11.800 --> 00:01:21.150
+Bottom and top are H, length 8; left and right are V, length 4. The left side runs from (2, 2) to (2, 6).
+
+k04-3
+00:01:21.150 --> 00:01:28.800
+The four lengths add up to 24, exactly the perimeter. This order is not a counter-clockwise walk around the boundary.
+
+k05-1
+00:01:29.600 --> 00:01:38.250
+First validate every rectangle. Then create three empty containers: the record list, per-layer counts and per-shape groups.
+
+k05-2
+00:01:38.250 --> 00:01:45.000
+For each rectangle: compute width, height and area, then append bottom, top, left and right.
+
+k05-3
+00:01:45.000 --> 00:01:53.550
+Finally update the groups: one more shape and four more records on its layer. Records are only appended, never merged.
+
+k06-1
+00:01:54.350 --> 00:02:01.500
+The source example: A, B and D on M1, C on M2, V on VIA.
+
+k06-2
+00:02:01.500 --> 00:02:09.450
+After each rectangle the running record count grows by 4: 4, 8, 12, 16, 20.
+
+k06-3
+00:02:09.450 --> 00:02:15.700
+The result: 5 shapes, 3 layers, 20 records, 10 H and 10 V.
+
+k07-1
+00:02:16.500 --> 00:02:25.350
+By layer: M1 has 3 shapes and 12 records; M2 and VIA have 1 shape and 4 records each.
+
+k07-2
+00:02:25.350 --> 00:02:34.800
+Area sum 94, perimeter sum 88: each shape counted on its own, cross-layer overlaps included on each layer.
+
+k07-3
+00:02:34.800 --> 00:02:42.850
+The chip is 24 by 16, area 384: another quantity, unrelated to the shape count.
+
+k08-1
+00:02:43.650 --> 00:02:50.600
+Every record lies on one side of the rectangle; together the four cover the whole boundary and meet only at the corners.
+
+k08-2
+00:02:50.600 --> 00:02:59.650
+Validation guarantees positive width and height, so there are no zero-length records, and each rectangle has exactly two H and two V.
+
+k08-3
+00:02:59.650 --> 00:03:09.700
+Each record carries its owner and layer and is appended, never merged. So 4 times n is a result, not the algorithm.
+
+k09-1
+00:03:10.500 --> 00:03:19.450
+n rectangles, a fixed 4 appends each: O(n) time, and the output of 4n records is O(n) too.
+
+k09-2
+00:03:19.450 --> 00:03:29.500
+Checking duplicate ids with a set is O(n); sorting k layer names adds O(k log k). Pairwise comparison is a later algorithm.
+
+k10-1
+00:03:30.300 --> 00:03:39.650
+Squares A and B on M1 touch at x = 2. The primary output has 8 records and a perimeter sum of 16.
+
+k10-2
+00:03:39.650 --> 00:03:45.100
+A's right side and B's left side have the same coordinates but different owners, so both stay.
+
+k10-3
+00:03:45.100 --> 00:03:52.850
+Geometric dedup would give 7 segments, and the union's outer perimeter is 12: they answer other questions.
+
+k11-1
+00:03:53.650 --> 00:04:02.900
+P on M1 and Q on M2 have identical coordinates: still 8 records, in two groups. Overlap is not connection.
+
+k11-2
+00:04:02.900 --> 00:04:08.950
+Moving Q to M1 only regroups: the total stays 8 and no coordinate changes.
+
+k12-1
+00:04:09.750 --> 00:04:18.600
+Zero width, reversed sides, a fraction such as 2.5, a duplicate id: validation rejects them and says why.
+
+k12-2
+00:04:18.600 --> 00:04:24.950
+Negative coordinates are allowed; an empty layout gives 0 records and 0 observed layers without crashing.
+
+k13-1
+00:04:25.750 --> 00:04:31.700
+A simple L shape has 6 edges. Four edges per shape holds for rectangles only.
+
+k13-2
+00:04:31.700 --> 00:04:40.150
+Its bounding box adds a piece: the area grows from 18 to 30. So this lesson's interface accepts rectangles only.
+
+k14-1
+00:04:40.950 --> 00:04:48.200
+Validate first, then append four records per rectangle: H left to right, V bottom to top.
+
+k14-2
+00:04:48.200 --> 00:04:54.850
+Records keep their owner and layer; counts are counted from the records, not written as 4 times n.
+
+k14-3
+00:04:54.850 --> 00:04:58.600
+Try it in the lab, then write your own version in Python.
+

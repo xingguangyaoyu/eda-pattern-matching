@@ -1,0 +1,40 @@
+/* v8 scoped lab CSS — lab for lessons/06-forensic/index.html?view=challenge&lang=zh|en
+ * Shows only the interactive challenge workbench; the film chrome lives in the stage zone. */
+
+html.ctc-embed[data-ctc-lesson="06-forensic"] { color-scheme: light; background: transparent !important; }
+html.ctc-embed[data-ctc-lesson="06-forensic"],
+html.ctc-embed[data-ctc-lesson="06-forensic"] body {
+  background: transparent !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+html.ctc-embed[data-ctc-lesson="06-forensic"] header,
+html.ctc-embed[data-ctc-lesson="06-forensic"] .intro,
+html.ctc-embed[data-ctc-lesson="06-forensic"] aside,
+html.ctc-embed[data-ctc-lesson="06-forensic"] footer { display: none !important; }
+
+html.ctc-embed[data-ctc-lesson="06-forensic"] main.wrap {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+html.ctc-embed[data-ctc-lesson="06-forensic"] .columns {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: 0 !important;
+}
+html.ctc-embed[data-ctc-lesson="06-forensic"] .player {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+}
+html.ctc-embed[data-ctc-lesson="06-forensic"] .mentor {
+  background: #f1f6f0 !important;
+  border-top-color: #d7e0d6 !important;
+}
+
+html.ctc-embed[data-ctc-lesson="06-forensic"] .bar { display: none !important; }

@@ -1,0 +1,429 @@
+{
+  "topic": {
+    "badge": "PM",
+    "name": {
+      "zh": "Pattern Matching 专题",
+      "en": "Pattern Matching"
+    },
+    "subtitle": {
+      "zh": "EDA Learning 课程系列",
+      "en": "EDA Learning course series"
+    },
+    "eyebrow": {
+      "zh": "几何检查 · 从边记录到热点匹配",
+      "en": "GEOMETRY CHECKS · FROM EDGE RECORDS TO HOTSPOT MATCHING"
+    },
+    "lead": {
+      "zh": "九门课从最基础的边记录出发，一路到宽度、间距、包围、布尔与热点匹配：每门课都有讲解、动手实验和统一自测，按 01 → 09 的顺序学习。",
+      "en": "Nine lessons run from edge records to width, spacing, enclosure, booleans and hotspot matching. Every lesson shares the same Watch, Lab and Quiz layout; follow 01 → 09."
+    },
+    "originLabel": {
+      "zh": "课程来源 ↗",
+      "en": "Course Source ↗"
+    },
+    "originUrl": "https://github.com/yongfu-li/eda-learning",
+    "stats": [
+      {
+        "v": "9",
+        "k": {
+          "zh": "门课",
+          "en": "lessons"
+        }
+      },
+      {
+        "v": "8",
+        "k": {
+          "zh": "位作者",
+          "en": "authors"
+        }
+      }
+    ],
+    "about": {
+      "roadmap": {
+        "zh": "建议按顺序学习：01 边与多边形（边记录）→ 02 单层边对（间距）→ 03 单层区域（宽度）→ 04 从矩形到违规标记 → 05 缺陷复核 → 06 过孔包围 → 07 多层交互 → 08 分层布尔与签核 → 09 热点匹配。前五门打基础，后四门进入多层与匹配引擎。",
+        "en": "Suggested order: 01 edges and polygons → 02 single-layer edge pairs (space) → 03 single-layer regions (width) → 04 from rectangles to markers → 05 report forensics → 06 via enclosure → 07 multi-layer interactions → 08 layered boolean and signoff → 09 hotspot matching. The first five build foundations; the last four move to multi-layer and the match engine."
+      },
+      "usage": {
+        "zh": "每门课都从同一个页面进入，顶栏固定三个入口：01 讲解、02 实验、03 自测；右上角可随时切换中文 / English，手机上同样保留语言切换。影片、动画、实验与字幕都来自作者原稿，可在页面里重玩或全屏。",
+        "en": "Every lesson opens in the same page with three fixed topbar jumps: 01 Watch, 02 Lab and 03 Quiz. Switch between Chinese and English at the top right, on mobile too. Films, animations, labs and captions come from the authors' own pages and can be replayed or opened fullscreen."
+      },
+      "credits": {
+        "zh": "九门课来自八位作者：Su3037、Capeur（两门）、FanqinZeng、GateUltra、muranfei、stephQ-lab、thy031、xingguangyaoyu。文本、影片、实验与字幕版权归各自作者所有，MIT / CC BY 4.0 许可与改编说明保留在原稿；每课页尾都附作者与原站链接。",
+        "en": "Nine lessons by eight authors: Su3037, Capeur (two lessons), FanqinZeng, GateUltra, muranfei, stephQ-lab, thy031 and xingguangyaoyu. Texts, films, labs and captions remain with their authors; MIT / CC BY 4.0 licenses and adaptation notes stay with the original work. Each lesson footer links the author and original site."
+      }
+    }
+  },
+  "lessons": [
+    {
+      "id": "02-edges",
+      "num": "01",
+      "title": {
+        "zh": "边与多边形",
+        "en": "Edges and Polygons"
+      },
+      "kicker": {
+        "zh": "几何基础 · 边记录",
+        "en": "GEOMETRY BASICS · EDGE RECORDS"
+      },
+      "summary": {
+        "zh": "把每个轴对齐矩形拆成四条带 owner 与 layer 的边记录，并按形状和层统计数量、长度与面积。",
+        "en": "Split every rectangle into four edge records with an owner and a layer, then report counts, lengths and areas by shape and layer."
+      },
+      "duration": {
+        "zh": "5:41 主讲 + 3 部短片",
+        "en": "5:41 main + 3 films"
+      },
+      "langs": {
+        "zh": "中 / 英",
+        "en": "ZH / EN"
+      },
+      "tags": [
+        {
+          "zh": "讲解影片",
+          "en": "Film"
+        },
+        {
+          "zh": "交互实验",
+          "en": "Lab"
+        },
+        {
+          "zh": "边记录",
+          "en": "Edge records"
+        }
+      ],
+      "author": "Su3037",
+      "license": {
+        "zh": "MIT + CC BY 4.0",
+        "en": "MIT + CC BY 4.0"
+      }
+    },
+    {
+      "id": "03-edge-pair",
+      "num": "02",
+      "title": {
+        "zh": "单层边对：最小间距",
+        "en": "Single-layer Edge Pair (Space)"
+      },
+      "kicker": {
+        "zh": "同层检查 · 最小间距",
+        "en": "SAME-LAYER CHECK · MIN SPACE"
+      },
+      "summary": {
+        "zh": "同层两个图形何时算邻居、间距怎么量、何时小于下限，以及违规时写下的间距标记。",
+        "en": "When two same-layer shapes count as neighbours, how the gap is measured, and the space marker written on failure."
+      },
+      "duration": {
+        "zh": "10:38 · 5 段动画",
+        "en": "10:38 · 5 parts"
+      },
+      "langs": {
+        "zh": "EN / FR / 中",
+        "en": "EN / FR / ZH"
+      },
+      "tags": [
+        {
+          "zh": "五段动画",
+          "en": "Five-part animation"
+        },
+        {
+          "zh": "浏览器实验",
+          "en": "Browser lab"
+        }
+      ],
+      "author": "Capeur",
+      "license": {
+        "zh": "改编自 EDA Learning · CC BY 4.0",
+        "en": "Adapted from EDA Learning · CC BY 4.0"
+      }
+    },
+    {
+      "id": "04-region",
+      "num": "03",
+      "title": {
+        "zh": "单层区域：最小宽度",
+        "en": "Single-layer Region (Width)"
+      },
+      "kicker": {
+        "zh": "同层检查 · 最小宽度",
+        "en": "SAME-LAYER CHECK · MIN WIDTH"
+      },
+      "summary": {
+        "zh": "单个图形取短边作为宽度，严格小于所在层下限才违规；等于下限合格。",
+        "en": "A shape's width is its shorter side; it fails only when strictly below its layer's limit."
+      },
+      "duration": {
+        "zh": "10:37 · 5 段动画",
+        "en": "10:37 · 5 parts"
+      },
+      "langs": {
+        "zh": "EN / FR / 中",
+        "en": "EN / FR / ZH"
+      },
+      "tags": [
+        {
+          "zh": "五段动画",
+          "en": "Five-part animation"
+        },
+        {
+          "zh": "浏览器实验",
+          "en": "Browser lab"
+        }
+      ],
+      "author": "Capeur",
+      "license": {
+        "zh": "改编自 EDA Learning · CC BY 4.0",
+        "en": "Adapted from EDA Learning · CC BY 4.0"
+      }
+    },
+    {
+      "id": "05-marker",
+      "num": "04",
+      "title": {
+        "zh": "从矩形到违规标记",
+        "en": "From Rectangles to Markers"
+      },
+      "kicker": {
+        "zh": "规则与标记 · 实时重算",
+        "en": "RULES AND MARKERS · LIVE RECOMPUTE"
+      },
+      "summary": {
+        "zh": "拖动版图看宽度与间距规则失效，扫描线维护活动集合，并把实测值写进违规标记。",
+        "en": "Drag shapes to watch width and space rules fire, the sweep line keep its active set, and measured values become markers."
+      },
+      "duration": {
+        "zh": "6:00 视频 + 互动短课",
+        "en": "6:00 video + interactive lesson"
+      },
+      "langs": {
+        "zh": "中 / 英",
+        "en": "ZH / EN"
+      },
+      "tags": [
+        {
+          "zh": "拖动即重算",
+          "en": "Drag to recompute"
+        },
+        {
+          "zh": "修复挑战",
+          "en": "Repair challenge"
+        }
+      ],
+      "author": "FanqinZeng",
+      "license": {
+        "zh": "MIT + CC BY 4.0",
+        "en": "MIT + CC BY 4.0"
+      }
+    },
+    {
+      "id": "06-forensic",
+      "num": "05",
+      "title": {
+        "zh": "芯片缺陷侦探：可复核的清单",
+        "en": "Silicon Studio: A Reproducible Report"
+      },
+      "kicker": {
+        "zh": "规则复核 · 双层与通孔",
+        "en": "REPORT REVIEW · TWO LAYERS AND A VIA"
+      },
+      "summary": {
+        "zh": "用放大镜量线宽与间距，再复核两层金属与通孔的记录，揪出错误读数、漏报与重复项。",
+        "en": "Measure widths and gaps under the magnifier, then audit two metal layers and a via for wrong readings, misses and duplicates."
+      },
+      "duration": {
+        "zh": "4:33 中 · 4:03 英",
+        "en": "4:33 ZH · 4:03 EN"
+      },
+      "langs": {
+        "zh": "中 / 英 · 字幕 8 语",
+        "en": "ZH / EN · 8 captions"
+      },
+      "tags": [
+        {
+          "zh": "三关挑战",
+          "en": "Three challenges"
+        },
+        {
+          "zh": "专家关",
+          "en": "Expert level"
+        },
+        {
+          "zh": "多音轨",
+          "en": "Multi-track"
+        }
+      ],
+      "author": "GateUltra",
+      "license": {
+        "zh": "改编自 EDA Learning · CC BY 4.0",
+        "en": "Adapted from EDA Learning · CC BY 4.0"
+      }
+    },
+    {
+      "id": "07-via",
+      "num": "06",
+      "title": {
+        "zh": "多层过孔包围",
+        "en": "Multi-layer Via Enclosure"
+      },
+      "kicker": {
+        "zh": "跨层检查 · 过孔包围",
+        "en": "MULTI-LAYER · VIA ENCLOSURE"
+      },
+      "summary": {
+        "zh": "过孔在上下两层金属里都要被包住：分离图层、量四侧余量，亲手把缺掉的余量修回来。",
+        "en": "A via must be enclosed on both metal layers: separate the stack, measure four margins and repair the missing enclosure."
+      },
+      "duration": {
+        "zh": "3:26 影片",
+        "en": "3:26 film"
+      },
+      "langs": {
+        "zh": "中 / 英",
+        "en": "ZH / EN"
+      },
+      "tags": [
+        {
+          "zh": "讲解影片",
+          "en": "Film"
+        },
+        {
+          "zh": "3D 实验台",
+          "en": "3D lab"
+        },
+        {
+          "zh": "过孔包围",
+          "en": "Via enclosure"
+        }
+      ],
+      "author": "muranfei",
+      "license": {
+        "zh": "改编自 EDA Learning · CC BY 4.0",
+        "en": "Adapted from EDA Learning · CC BY 4.0"
+      }
+    },
+    {
+      "id": "08-interaction",
+      "num": "07",
+      "title": {
+        "zh": "多层交互：异层重叠对",
+        "en": "Multi-layer Interactions"
+      },
+      "kicker": {
+        "zh": "跨层检查 · 交互候选",
+        "en": "MULTI-LAYER · INTERACTION CANDIDATES"
+      },
+      "summary": {
+        "zh": "异层且双轴严格重叠才是交互候选；六章影片之后跑两两扫描，再亲手拖扫描线。",
+        "en": "Different layers plus strict overlap on both axes make an interaction candidate; after the film, run the scan and sweep line."
+      },
+      "duration": {
+        "zh": "5:00 影片 · 6 章",
+        "en": "5:00 film · 6 chapters"
+      },
+      "langs": {
+        "zh": "英文界面 · 中英字幕",
+        "en": "English UI · EN/ZH captions"
+      },
+      "tags": [
+        {
+          "zh": "交互工作台",
+          "en": "Studio"
+        },
+        {
+          "zh": "扫描线",
+          "en": "Scanline"
+        }
+      ],
+      "author": "stephQ-lab",
+      "license": {
+        "zh": "版权归作者所有",
+        "en": "© the author"
+      }
+    },
+    {
+      "id": "09-boolean",
+      "num": "08",
+      "title": {
+        "zh": "分层布尔与 28nm DRC 签核",
+        "en": "Layered Boolean & 28nm DRC Signoff"
+      },
+      "kicker": {
+        "zh": "分层运算 · 布尔与签核",
+        "en": "LAYER OPERATIONS · BOOLEAN AND SIGNOFF"
+      },
+      "summary": {
+        "zh": "四个布尔算子组合图层，扫描线用计数决定输出，28nm 规则把剩余面积变成违规标记。",
+        "en": "Four boolean operators combine layers, the sweep line decides output from counts, and 28nm rules turn leftover area into markers."
+      },
+      "duration": {
+        "zh": "1:47 视频 · 15 页分镜",
+        "en": "1:47 video · 15 slides"
+      },
+      "langs": {
+        "zh": "英 / 中",
+        "en": "EN / ZH"
+      },
+      "tags": [
+        {
+          "zh": "检查点视频",
+          "en": "Gated video"
+        },
+        {
+          "zh": "扫描线",
+          "en": "Scanline"
+        },
+        {
+          "zh": "DRC 挑战",
+          "en": "DRC challenge"
+        }
+      ],
+      "author": "thy031",
+      "license": {
+        "zh": "版权归作者所有",
+        "en": "© the author"
+      }
+    },
+    {
+      "id": "10-hotspot",
+      "num": "09",
+      "title": {
+        "zh": "版图热点匹配与 D4 规范签名",
+        "en": "Layout Hotspot Matching & D4 Canonical Signatures"
+      },
+      "kicker": {
+        "zh": "匹配引擎 · 热点与 D4 签名",
+        "en": "MATCH ENGINE · HOTSPOTS AND D4 SIGNATURES"
+      },
+      "summary": {
+        "zh": "切 6×6 窗口、归零原点，用 D4 八朝向的字典序最小签名归一；两阶段流水线粗筛再精确 XOR 判决。",
+        "en": "Clip a 6×6 window, zero the origin, normalise with the smallest of eight D4 signatures, then prefilter and run exact XOR."
+      },
+      "duration": {
+        "zh": "3:29 中 · 3:31 英",
+        "en": "3:29 ZH · 3:31 EN"
+      },
+      "langs": {
+        "zh": "中 / 英",
+        "en": "ZH / EN"
+      },
+      "tags": [
+        {
+          "zh": "D4 规范签名",
+          "en": "D4 signatures"
+        },
+        {
+          "zh": "逐词字幕",
+          "en": "Word-level captions"
+        },
+        {
+          "zh": "3 步实验",
+          "en": "3-step lab"
+        }
+      ],
+      "author": "xingguangyaoyu",
+      "license": {
+        "zh": "版权归作者所有",
+        "en": "© the author"
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+/* v8 scoped lab CSS — lab for lessons/03-edge-pair/{zh/,}tools/single-layer-edge-pair/index.html
+ * The shell panel already renders the lab heading + card; the tool page keeps only its workbench. */
+
+html.ctc-embed[data-ctc-lesson="03-edge-pair"] {
+  color-scheme: light;
+  --bg: #fcfcf8;
+  --bg-deep: #fcfcf8;
+  --surface: #ffffff;
+  --surface2: #f4f6f1;
+  --ink: #112320;
+  --muted: #5c706a;
+  --line: #d7e0d6;
+  --accent: #2d685f;
+  --accent-hover: #1e4d46;
+  --accent-soft: #e6efe7;
+  --max: none;
+  background: transparent !important;
+}
+html.ctc-embed[data-ctc-lesson="03-edge-pair"],
+html.ctc-embed[data-ctc-lesson="03-edge-pair"] body {
+  background: transparent !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+html.ctc-embed[data-ctc-lesson="03-edge-pair"] body { color: #112320; }
+
+html.ctc-embed[data-ctc-lesson="03-edge-pair"] .skip-link,
+html.ctc-embed[data-ctc-lesson="03-edge-pair"] .site-header,
+html.ctc-embed[data-ctc-lesson="03-edge-pair"] .site-footer,
+html.ctc-embed[data-ctc-lesson="03-edge-pair"] .eyebrow,
+html.ctc-embed[data-ctc-lesson="03-edge-pair"] .hero { display: none !important; }
+
+html.ctc-embed[data-ctc-lesson="03-edge-pair"] main {
+  max-width: none !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+html.ctc-embed[data-ctc-lesson="03-edge-pair"] #lab-root { width: 100%; }
+html.ctc-embed[data-ctc-lesson="03-edge-pair"] .panel {
+  box-shadow: none;
+  border-color: #d7e0d6;
+  background: #ffffff;
+}
+html.ctc-embed[data-ctc-lesson="03-edge-pair"] .site-header,
+html.ctc-embed[data-ctc-lesson="03-edge-pair"] .site-footer { position: static !important; }

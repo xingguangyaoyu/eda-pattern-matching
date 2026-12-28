@@ -1,0 +1,242 @@
+/* v8 scoped lab CSS — lab for lessons/08-interaction/index.html?embed=1
+ * Keeps only the interactive "Interaction studio" and re-maps its dark shell to the shared
+ * light paper tokens. The SVG view (.studio-view) stays a dark drawing viewport.
+ * The original page is English-only; the outer shell documents that in docs/source-audit.md. */
+
+html.ctc-embed[data-ctc-lesson="08-interaction"] {
+  color-scheme: light;
+  --bg: #fcfcf8;
+  --bg-2: #f4f6f1;
+  --ink: #112320;
+  --muted: #5c706a;
+  --line: #d7e0d6;
+  --accent: #2d685f;
+  --accent-2: #b45309;
+  background: transparent !important;
+}
+html.ctc-embed[data-ctc-lesson="08-interaction"],
+html.ctc-embed[data-ctc-lesson="08-interaction"] body {
+  background: transparent !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+html.ctc-embed[data-ctc-lesson="08-interaction"] body { color: #112320; }
+
+html.ctc-embed[data-ctc-lesson="08-interaction"] .skip-link,
+html.ctc-embed[data-ctc-lesson="08-interaction"] #readbar,
+html.ctc-embed[data-ctc-lesson="08-interaction"] header.hero,
+html.ctc-embed[data-ctc-lesson="08-interaction"] nav.subnav,
+html.ctc-embed[data-ctc-lesson="08-interaction"] #overview,
+html.ctc-embed[data-ctc-lesson="08-interaction"] #film,
+html.ctc-embed[data-ctc-lesson="08-interaction"] #foundations,
+html.ctc-embed[data-ctc-lesson="08-interaction"] #sweep-line,
+html.ctc-embed[data-ctc-lesson="08-interaction"] #pitfalls,
+html.ctc-embed[data-ctc-lesson="08-interaction"] #quiz,
+html.ctc-embed[data-ctc-lesson="08-interaction"] .recap-section,
+html.ctc-embed[data-ctc-lesson="08-interaction"] footer.site-footer { display: none !important; }
+
+html.ctc-embed[data-ctc-lesson="08-interaction"] #studio {
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  color: #112320 !important;
+  padding-bottom: 0 !important;
+}
+html.ctc-embed[data-ctc-lesson="08-interaction"] #studio .section-head { display: none !important; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] #studio .container {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+}
+
+/* ---------- shell ---------- */
+html.ctc-embed[data-ctc-lesson="08-interaction"] .studio-shell {
+  background: #ffffff;
+  border: 1px solid #d7e0d6;
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: none;
+}
+html.ctc-embed[data-ctc-lesson="08-interaction"] .step-btn {
+  border: 1px solid #d7e0d6;
+  background: #f6f8f4;
+  color: #5c706a;
+}
+html.ctc-embed[data-ctc-lesson="08-interaction"] .step-btn b { background: #e6eae2; color: #364d47; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .step-btn:hover { border-color: #2d685f; color: #112320; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .step-btn.active {
+  background: #2d685f; border-color: #2d685f; color: #ffffff; font-weight: 700;
+}
+html.ctc-embed[data-ctc-lesson="08-interaction"] .step-btn.active b { background: #ffffff; color: #1e4d46; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .step-btn.done:not(.active) b { background: #e8f4ed; color: #1e6b4a; }
+
+html.ctc-embed[data-ctc-lesson="08-interaction"] .st-btn {
+  border: 1px solid #d7e0d6; background: #ffffff; color: #112320;
+}
+html.ctc-embed[data-ctc-lesson="08-interaction"] .st-btn:hover { background: #f0f4ef; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .st-btn.primary {
+  background: #2d685f; border-color: #2d685f; color: #ffffff;
+}
+html.ctc-embed[data-ctc-lesson="08-interaction"] .st-btn.primary:hover { background: #1e4d46; }
+
+html.ctc-embed[data-ctc-lesson="08-interaction"] .studio-guide {
+  background: #fffaf0; border: 1px solid #ead9b8; border-radius: 14px;
+}
+html.ctc-embed[data-ctc-lesson="08-interaction"] .sg-index { color: #8a5a12; background: #fdf1d8; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .studio-guide h3 { color: #112320; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .studio-guide p { color: #364d47; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .studio-guide p b { color: #8a5a12; }
+
+/* .studio-view stays dark: it is the SVG stage viewport. */
+
+/* ---------- inspector ---------- */
+html.ctc-embed[data-ctc-lesson="08-interaction"] .studio-inspector {
+  background: #ffffff; border: 1px solid #d7e0d6; border-radius: 16px; padding: 16px 18px;
+}
+html.ctc-embed[data-ctc-lesson="08-interaction"] .insp-kicker { color: #5c706a; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .insp-badge.hit { background: #fdf1d8; color: #8a5a12; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .insp-badge.no { background: #fbece8; color: #a63a2c; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .insp-badge.excl { background: #eef1ee; color: #5c706a; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .insp-badge.info { background: #e6efe7; color: #1e4d46; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .insp-eq { color: #112320; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .insp-eq .num { color: #2d685f; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .insp-eq .op { color: #5c706a; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .insp-eq .lay-m1 { color: #2f5d8a; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .insp-eq .lay-m2 { color: #a63a2c; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .insp-eq .lay-via { color: #1e6b4a; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .insp-values { color: #5c706a; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .insp-values b { color: #112320; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .insp-note { color: #364d47; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .calc-row {
+  background: #f6f8f4; border: 1px solid #e6eae2; color: #364d47;
+}
+html.ctc-embed[data-ctc-lesson="08-interaction"] .calc-row .cl-axis { color: #2d685f; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .calc-row b.ok { color: #1e6b4a; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .calc-row b.no { color: #a63a2c; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .calc-row.bad { background: #fbece8; border-color: #e3b3a9; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .calc-row.good { background: #e8f4ed; border-color: #9ccdb4; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .mini-chip {
+  background: #f6f8f4; border: 1px solid #d7e0d6; color: #364d47;
+}
+html.ctc-embed[data-ctc-lesson="08-interaction"] .insp-empty-ic { background: #e6efe7; color: #2d685f; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .insp-empty b { color: #112320; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .insp-empty span { color: #5c706a; }
+
+/* ---------- workbench ---------- */
+html.ctc-embed[data-ctc-lesson="08-interaction"] .studio-work {
+  background: #ffffff; border: 1px solid #d7e0d6; border-radius: 16px; padding: 16px 18px;
+}
+html.ctc-embed[data-ctc-lesson="08-interaction"] .work-head { color: #5c706a; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .work-head > span:last-child { color: #1e4d46; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .work-note { color: #5c706a; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .work-note b { color: #8a5a12; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .data-scroll { scrollbar-color: #c9d3c9 transparent; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .data-table th {
+  background: #ffffff; color: #5c706a; border-bottom: 1px solid #d7e0d6;
+}
+html.ctc-embed[data-ctc-lesson="08-interaction"] .data-table td {
+  border-bottom: 1px solid #e6eae2; color: #364d47;
+}
+html.ctc-embed[data-ctc-lesson="08-interaction"] .data-table tbody tr.clickable:hover { background: #f2f6f1; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .data-table tbody tr.selected { background: #e6efe7; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .data-table .pname { color: #112320; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .st.hit { background: #fdf1d8; color: #8a5a12; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .st.no { background: #fbece8; color: #a63a2c; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .st.excl { background: #eef1ee; color: #5c706a; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .st.cand { background: #e6efe7; color: #1e4d46; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .data-empty { color: #5c706a; }
+
+/* ---------- layer ledger ---------- */
+html.ctc-embed[data-ctc-lesson="08-interaction"] .layer-summary { color: #5c706a; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .layer-summary b { color: #1e4d46; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .layer-summary .ls-arrow { color: #2d685f; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .layer-chip {
+  background: #ffffff; border: 1px solid #d7e0d6; color: #112320;
+}
+html.ctc-embed[data-ctc-lesson="08-interaction"] .layer-chip small { color: #5c706a; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .layer-chip:hover { border-color: #2d685f; background: #f6f8f4; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .layer-chip.selected {
+  border-color: #2d685f; background: #e6efe7; box-shadow: 0 0 0 1px rgba(45, 104, 95, 0.18);
+}
+html.ctc-embed[data-ctc-lesson="08-interaction"] .layer-chip.excl .pname { text-decoration-color: rgba(166, 58, 44, 0.55); }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .layer-chip.excl .lc-tag { background: #fbece8; color: #a63a2c; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .layer-chip.cand .lc-tag { background: #e6efe7; color: #1e4d46; }
+
+/* ---------- sweep console ---------- */
+html.ctc-embed[data-ctc-lesson="08-interaction"] .sw-status { color: #1e4d46; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .sw-stat {
+  background: #f6f8f4; border: 1px solid #e6eae2; border-radius: 12px;
+}
+html.ctc-embed[data-ctc-lesson="08-interaction"] .sw-stat span { color: #5c706a; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .sw-stat b { color: #112320; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .sw-stat.hl b { color: #1e4d46; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .sw-active { color: #5c706a; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .sw-legend { color: #5c706a; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .log-box {
+  background: #f6f8f4; border: 1px solid #e6eae2; scrollbar-color: #c9d3c9 transparent;
+}
+html.ctc-embed[data-ctc-lesson="08-interaction"] .log-row { background: #ffffff; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .log-row.cur { background: #e6efe7; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .log-row .lx { color: #8a5a12; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .log-row .lev.enter { background: #e8f4ed; color: #1e6b4a; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .log-row .lev.leave { background: #fbece8; color: #a63a2c; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .log-row .ldesc { color: #364d47; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .log-row .ldesc b { color: #8a5a12; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .log-row .ldesc i.ok { color: #1e6b4a; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .log-row .ldesc i.no { color: #a63a2c; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .log-empty { color: #5c706a; }
+
+/* ---------- downstream ---------- */
+html.ctc-embed[data-ctc-lesson="08-interaction"] .down-card {
+  background: #ffffff; border: 1px solid #d7e0d6; color: #364d47;
+}
+html.ctc-embed[data-ctc-lesson="08-interaction"] .down-card:hover { border-color: #2d685f; background: #f6f8f4; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .down-card.selected {
+  border-color: #2d685f; background: #e6efe7; box-shadow: 0 0 0 1px rgba(45, 104, 95, 0.18);
+}
+html.ctc-embed[data-ctc-lesson="08-interaction"] .down-card h4 { color: #112320; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .down-card .dc-tag { background: #f6f8f4; color: #5c706a; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .down-card p { color: #5c706a; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .down-card .dc-ic { color: #2d685f; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .down-detail {
+  background: #f6f8f4; border: 1px solid #e6eae2; color: #364d47;
+}
+html.ctc-embed[data-ctc-lesson="08-interaction"] .down-detail h5 { color: #5c706a; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .down-table td {
+  border-bottom: 1px solid #e6eae2; color: #364d47;
+}
+html.ctc-embed[data-ctc-lesson="08-interaction"] .down-table .ok { color: #1e6b4a; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .down-table .no { color: #a63a2c; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .down-verdict.ok {
+  background: #e8f4ed; color: #1e6b4a; border: 1px solid #9ccdb4;
+}
+html.ctc-embed[data-ctc-lesson="08-interaction"] .down-verdict.no {
+  background: #fbece8; color: #a63a2c; border: 1px solid #e3b3a9;
+}
+html.ctc-embed[data-ctc-lesson="08-interaction"] .down-verdict.mix {
+  background: #fffaf0; color: #8a5a12; border: 1px solid #ead9b8;
+}
+html.ctc-embed[data-ctc-lesson="08-interaction"] .down-formula { color: #112320; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .down-formula span { color: #2d685f; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .seg {
+  background: #f6f8f4; border: 1px solid #d7e0d6;
+}
+html.ctc-embed[data-ctc-lesson="08-interaction"] .seg button { color: #5c706a; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .seg button:hover { color: #112320; background: #ffffff; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .seg button.on { background: #2d685f; color: #ffffff; }
+
+/* ---------- tasks ---------- */
+html.ctc-embed[data-ctc-lesson="08-interaction"] .studio-tasks {
+  background: #ffffff; border: 1px solid #d7e0d6; border-radius: 16px; padding: 14px 18px;
+}
+html.ctc-embed[data-ctc-lesson="08-interaction"] .tasks-head { color: #5c706a; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .tasks-head span:last-child { color: #1e4d46; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .task { color: #5c706a; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .task .box { border: 1.5px solid #c3cfc4; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .task.done .box {
+  background: #1e6b4a; border-color: #1e6b4a; color: #ffffff;
+}
+html.ctc-embed[data-ctc-lesson="08-interaction"] .task.done { color: #112320; }
+html.ctc-embed[data-ctc-lesson="08-interaction"] .task-note {
+  color: #5c706a; border-top: 1px dashed #d7e0d6;
+}

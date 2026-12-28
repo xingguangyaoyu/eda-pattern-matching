@@ -1,0 +1,40 @@
+/* Single source of truth for topic-level visual tokens.
+ * Customize THIS file once per topic — never override outer shell colors per lesson. */
+:root {
+  /* Light canvas & paper */
+  --ctc-bg: #f3f4ee;
+  --ctc-paper: #fcfcf8;
+  --ctc-surface: #ffffff;
+  --ctc-ink: #112320;
+  --ctc-ink-soft: #364d47;
+  --ctc-muted: #5c706a;
+  --ctc-line: #d7e0d6;
+  --ctc-line-soft: #e6eae2;
+
+  /* Brand & semantic accents */
+  --ctc-accent: #2d685f;
+  --ctc-accent-deep: #1e4d46;
+  --ctc-accent-soft: #e6efe7;
+  --ctc-amber: #b45309;
+  --ctc-amber-soft: #fffaf0;
+  --ctc-good: #1e6b4a;
+  --ctc-good-bg: #e8f4ed;
+  --ctc-good-line: #9ccdb4;
+  --ctc-bad: #a63a2c;
+  --ctc-bad-bg: #fbece8;
+  --ctc-bad-line: #e3b3a9;
+
+  /* Shared dark media stage band (locked across ALL lessons) */
+  --ctc-stage-a: #0f211e;
+  --ctc-stage-b: #162c28;
+  --ctc-stage-ink: #f3f5f1;
+  --ctc-stage-muted: #b6c5bf;
+
+  /* Shared geometry & typography (keeps scroll rhythm identical top-to-bottom) */
+  --ctc-max-w: 1200px;
+  --ctc-topbar-h: 54px;
+  --ctc-radius: 14px;
+  --ctc-radius-sm: 9px;
+  --ctc-sans: "Segoe UI", system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --ctc-mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
+}

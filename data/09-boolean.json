@@ -1,0 +1,406 @@
+{
+  "id": "09-boolean",
+  "num": "08",
+  "mode": "native-video",
+  "kicker": {
+    "zh": "分层运算 · 布尔与签核",
+    "en": "LAYER OPERATIONS · BOOLEAN AND SIGNOFF"
+  },
+  "title": {
+    "zh": "分层布尔与 28nm DRC 签核",
+    "en": "Layered Boolean & 28nm DRC Signoff"
+  },
+  "goal": {
+    "zh": "AND、OR、XOR、AND-NOT 四个算子怎样组合不同层；扫描线从左到右怎样用计数决定输出；再到 28nm 规则（W1 宽度、S1 间距、E1 包围）里看剩余面积怎样变成违规标记。",
+    "en": "How AND, OR, XOR and AND-NOT combine layers; how a left-to-right sweep line decides the output from counts; then 28nm rules (W1 width, S1 spacing, E1 enclosure) and how leftover area becomes a marker."
+  },
+  "byline": {
+    "zh": "来稿：thy031 · 英 / 中双语界面",
+    "en": "By thy031 · English / Chinese interface"
+  },
+  "chips": [
+    {
+      "k": {
+        "zh": "时长",
+        "en": "Runtime"
+      },
+      "v": {
+        "zh": "1:47 视频 · 15 页分镜",
+        "en": "1:47 video · 15 slides"
+      }
+    },
+    {
+      "k": {
+        "zh": "形式",
+        "en": "Format"
+      },
+      "v": {
+        "zh": "检查点视频 + 扫描线 + DRC 挑战",
+        "en": "Gated video + sweep line + DRC lab"
+      }
+    },
+    {
+      "k": {
+        "zh": "语言",
+        "en": "Languages"
+      },
+      "v": {
+        "zh": "英 / 中",
+        "en": "EN / ZH"
+      }
+    },
+    {
+      "k": {
+        "zh": "实践",
+        "en": "Practice"
+      },
+      "v": {
+        "zh": "4 个检查点 · 8 题",
+        "en": "4 checkpoints · 8 quiz"
+      }
+    }
+  ],
+  "originUrl": "https://thy031.github.io/pattern_boolean/",
+  "repoUrl": "https://github.com/thy031/pattern_boolean",
+  "author": "thy031",
+  "license": {
+    "zh": "版权归作者所有",
+    "en": "© the author"
+  },
+  "video": {
+    "poster": "lessons/09-boolean/poster.jpg",
+    "burnInSubtitles": false,
+    "sources": {
+      "default": "lessons/09-boolean/final.mp4"
+    },
+    "tracks": {
+      "zh": "lessons/09-boolean/caption-zh.vtt",
+      "en": "lessons/09-boolean/caption-en.vtt"
+    },
+    "chapters": [
+      {
+        "t": 0,
+        "title": {
+          "zh": "分层布尔运算",
+          "en": "Layered boolean operations"
+        }
+      },
+      {
+        "t": 42.0,
+        "title": {
+          "zh": "选择算子：AND-NOT",
+          "en": "Pick the Operator: AND-NOT"
+        }
+      },
+      {
+        "t": 59.0,
+        "title": {
+          "zh": "扫描线：拖动至 OPEN B",
+          "en": "Sweep Line: Drag to OPEN B"
+        }
+      },
+      {
+        "t": 75.0,
+        "title": {
+          "zh": "修复宽度：M1_A ≥ 40 nm",
+          "en": "Fix the Width: M1_A ≥ 40 nm"
+        }
+      },
+      {
+        "t": 105.0,
+        "title": {
+          "zh": "M2 掩膜覆盖",
+          "en": "M2 Masking"
+        }
+      }
+    ],
+    "notes": [
+      {
+        "zh": "AND 找重叠，OR 合并相接图形，XOR 只保留只在一层出现的区域，AND-NOT 找未覆盖的剩余面积。",
+        "en": "AND finds overlap, OR merges touching shapes, XOR keeps regions present in only one layer, and AND-NOT finds uncovered leftover area."
+      },
+      {
+        "zh": "扫描线从左到右维护每层的计数，输出由计数直接决定。",
+        "en": "The sweep line tracks per-layer counts from left to right; the counts decide the output."
+      },
+      {
+        "zh": "28nm 规则：W1 最小宽度、S1 最小间距、E1 过孔包围；剩余面积要压到 0 nm²。",
+        "en": "28nm rules: W1 minimum width, S1 minimum spacing, E1 via enclosure; the leftover area must drop to 0 nm²."
+      }
+    ]
+  },
+  "takeaways": [
+    {
+      "zh": "AND / OR / XOR / AND-NOT 四个布尔算子按层组合图形；AND-NOT 用来找未覆盖的剩余面积。",
+      "en": "AND, OR, XOR and AND-NOT combine layers; AND-NOT exposes uncovered leftover area."
+    },
+    {
+      "zh": "扫描线从左到右维护每层计数，由计数决定每个区间的输出。",
+      "en": "The sweep line maintains per-layer counts left to right and the counts decide each interval's output."
+    },
+    {
+      "zh": "28nm 规则 W1 宽度、S1 间距、E1 包围：剩余面积大于 0 即违规，要压到 0 nm²。",
+      "en": "28nm rules W1 width, S1 spacing, E1 enclosure: any leftover area above 0 nm² is a violation."
+    }
+  ],
+  "lab": {
+    "title": {
+      "zh": "28nm DRC 挑战实验室",
+      "en": "28nm DRC challenge lab"
+    },
+    "lead": {
+      "zh": "按 28nm 规则调整宽度与间距，把红色斜线标出的 AND-NOT 剩余面积压到 0 nm²，直到检查通过。",
+      "en": "Adjust widths and spacing to the 28nm rules and drive the red hatched AND-NOT leftover area to 0 nm² until the check passes."
+    },
+    "src": {
+      "zh": "lessons/09-boolean/index.html?lang=zh",
+      "en": "lessons/09-boolean/index.html?lang=en"
+    },
+    "embedCss": "lessons/09-boolean/lab-embed.css",
+    "minH": 560
+  },
+  "quiz": {
+    "title": {
+      "zh": "课后自测",
+      "en": "Check your understanding"
+    },
+    "lead": {
+      "zh": "8 道题，覆盖布尔运算、扫描线计数与 28nm DRC 规则；逐题作答并查看解析。",
+      "en": "Eight questions covering boolean operations, sweep-line counts and 28nm DRC rules — answer and review explanations."
+    },
+    "items": [
+      {
+        "q": {
+          "zh": "检查 VIA 是否被 M2 完全包围时，哪个布尔运算可以找出未覆盖的违规区域？",
+          "en": "Which boolean operation identifies uncovered VIA area when checking VIA enclosure inside M2?"
+        },
+        "opts": [
+          {
+            "zh": "AND 交集 (VIA ∩ M2)",
+            "en": "AND (VIA ∩ M2)"
+          },
+          {
+            "zh": "OR 并集 (VIA ∪ M2)",
+            "en": "OR (VIA ∪ M2)"
+          },
+          {
+            "zh": "AND-NOT 差集 (VIA \\ M2)",
+            "en": "AND-NOT (VIA \\ M2)"
+          },
+          {
+            "zh": "XOR 异或 (VIA ⊕ M2)",
+            "en": "XOR (VIA ⊕ M2)"
+          }
+        ],
+        "ans": 2,
+        "exp": {
+          "zh": "VIA \\ M2 从 VIA 中减去覆盖层 M2，剩余面积大于 0 nm² 即表示包围不足违规。",
+          "en": "VIA \\ M2 subtracts the covering M2 layer from VIA; any leftover area (> 0 nm²) is an overhang error."
+        }
+      },
+      {
+        "q": {
+          "zh": "垂直扫描线引擎处理 n 条矩形边事件的时间复杂度是多少？",
+          "en": "What is the time complexity of a vertical sweep-line engine processing n rectangle edges?"
+        },
+        "opts": [
+          {
+            "zh": "O(n)",
+            "en": "O(n)"
+          },
+          {
+            "zh": "O(n log n)",
+            "en": "O(n log n)"
+          },
+          {
+            "zh": "O(n²)",
+            "en": "O(n²)"
+          },
+          {
+            "zh": "O(2ⁿ)",
+            "en": "O(2ⁿ)"
+          }
+        ],
+        "ans": 1,
+        "exp": {
+          "zh": "对垂直边事件排序需要 O(n log n)，随后进行一次线性扫描。",
+          "en": "Sorting the vertical edge events takes O(n log n), followed by a linear sweep across active edges."
+        }
+      },
+      {
+        "q": {
+          "zh": "当扫描线已在 Layer A 内并遇到 Layer B 的 OPEN 边时，(in_A, in_B) 的状态是？",
+          "en": "When the sweep line crosses an OPEN edge of Layer B while already inside Layer A, what are (in_A, in_B)?"
+        },
+        "opts": [
+          {
+            "zh": "(0, 1)",
+            "en": "(0, 1)"
+          },
+          {
+            "zh": "(1, 0)",
+            "en": "(1, 0)"
+          },
+          {
+            "zh": "(1, 1)",
+            "en": "(1, 1)"
+          },
+          {
+            "zh": "(0, 0)",
+            "en": "(0, 0)"
+          }
+        ],
+        "ans": 2,
+        "exp": {
+          "zh": "in_A 保持为 1，OPEN B 使 in_B 加 1，进入 AND 重叠区域 (1, 1)。",
+          "en": "in_A remains 1 and OPEN B adds +1 to in_B, so the sweep line enters the AND overlap region (1, 1)."
+        }
+      },
+      {
+        "q": {
+          "zh": "在 28nm 规则 W1（M1 最小宽度 ≥ 40 nm）下，若 M1_A 宽度为 26 nm，结果如何？",
+          "en": "Under 28nm Rule W1 (M1 min width ≥ 40 nm), what happens if M1_A is drawn at 26 nm wide?"
+        },
+        "opts": [
+          {
+            "zh": "通过 — 0 nm² 误差",
+            "en": "PASS — 0 nm² error"
+          },
+          {
+            "zh": "报错 — 存在宽度缺口面积",
+            "en": "FAIL — width deficit > 0 nm²"
+          },
+          {
+            "zh": "仅触发间距 S1 警告",
+            "en": "Only triggers a spacing S1 warning"
+          },
+          {
+            "zh": "会被 XOR 自动合并",
+            "en": "Merged automatically by XOR"
+          }
+        ],
+        "ans": 1,
+        "exp": {
+          "zh": "26 nm < 40 nm 违反 W1 规则，产生正的 AND-NOT 缺口面积。",
+          "en": "26 nm < 40 nm violates Rule W1 and emits a positive AND-NOT width deficit area."
+        }
+      },
+      {
+        "q": {
+          "zh": "VIA1 宽 32 nm，规则 E1 要求每侧包围余量 14 nm，M1 最小宽度应为多少？",
+          "en": "VIA1 is 32 nm wide and Rule E1 requires 14 nm enclosure per side. What is the minimum M1 width?"
+        },
+        "opts": [
+          {
+            "zh": "46 nm",
+            "en": "46 nm"
+          },
+          {
+            "zh": "52 nm",
+            "en": "52 nm"
+          },
+          {
+            "zh": "60 nm",
+            "en": "60 nm"
+          },
+          {
+            "zh": "64 nm",
+            "en": "64 nm"
+          }
+        ],
+        "ans": 2,
+        "exp": {
+          "zh": "最小宽度 = VIA1 + 2 × 单侧余量 = 32 + 2 × 14 = 60 nm。",
+          "en": "Minimum width = VIA1 + 2 × margin = 32 + 2 × 14 = 60 nm."
+        }
+      },
+      {
+        "q": {
+          "zh": "签核引擎为何在间距检查前对同层相连图形执行 OR (A ∪ B)？",
+          "en": "Why do signoff engines run OR (A ∪ B) on touching same-layer shapes before spacing checks?"
+        },
+        "opts": [
+          {
+            "zh": "用于删除所有金属层",
+            "en": "To delete all metal layers"
+          },
+          {
+            "zh": "将相连图形合并为单一多边形",
+            "en": "To merge connected shapes into one polygon"
+          },
+          {
+            "zh": "用于反转掩膜极性",
+            "en": "To invert mask polarity"
+          },
+          {
+            "zh": "仅用于计算通孔电阻",
+            "en": "To calculate via resistance only"
+          }
+        ],
+        "ans": 1,
+        "exp": {
+          "zh": "通过 OR 合并相连图形可避免在内部公共边上产生误报。",
+          "en": "Merging touching shapes with OR avoids false self-spacing violations along shared internal edges."
+        }
+      },
+      {
+        "q": {
+          "zh": "规则 S1 要求 M1 之间间距 ≥ 36 nm，以下哪个间距能通过检查？",
+          "en": "Rule S1 requires M1-to-M1 spacing ≥ 36 nm. Which gap passes cleanly?"
+        },
+        "opts": [
+          {
+            "zh": "20 nm",
+            "en": "20 nm"
+          },
+          {
+            "zh": "28 nm",
+            "en": "28 nm"
+          },
+          {
+            "zh": "35 nm",
+            "en": "35 nm"
+          },
+          {
+            "zh": "36 nm",
+            "en": "36 nm"
+          }
+        ],
+        "ans": 3,
+        "exp": {
+          "zh": "36 nm 满足 ≥ 36 nm 的要求，间距违规面积归零。",
+          "en": "36 nm meets the ≥ 36 nm threshold, so the spacing violation halo collapses to 0 nm²."
+        }
+      },
+      {
+        "q": {
+          "zh": "在布尔实验（A: 12..38, B: 22..50）中，XOR (A ⊕ B) 会选中哪些区间？",
+          "en": "In the boolean lab (A: 12..38, B: 22..50), which region is active under XOR (A ⊕ B)?"
+        },
+        "opts": [
+          {
+            "zh": "仅 x=[22..38]",
+            "en": "x=[22..38] only"
+          },
+          {
+            "zh": "x=[12..22] 与 x=[38..50]",
+            "en": "x=[12..22] and x=[38..50]"
+          },
+          {
+            "zh": "整个 x=[12..50]",
+            "en": "x=[12..50] continuously"
+          },
+          {
+            "zh": "x=[12..50] 之外的空白区",
+            "en": "Empty outside x=[12..50]"
+          }
+        ],
+        "ans": 1,
+        "exp": {
+          "zh": "当 in_A 与 in_B 不同时 XOR 输出 1，即 x=[12..22] 与 x=[38..50]。",
+          "en": "XOR outputs 1 when in_A and in_B differ: (1,0) on x=[12..22] and (0,1) on x=[38..50]."
+        }
+      }
+    ]
+  }
+}

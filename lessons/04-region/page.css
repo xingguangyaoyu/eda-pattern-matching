@@ -1,0 +1,271 @@
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/source-sans-3-latin-400-normal.woff2") format("woff2");}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:600;font-display:swap;src:url("fonts/source-sans-3-latin-600-normal.woff2") format("woff2");}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/source-sans-3-latin-700-normal.woff2") format("woff2");}
+@font-face{font-family:"Fraunces";font-style:normal;font-weight:500;font-display:swap;src:url("fonts/fraunces-latin-500-normal.woff2") format("woff2");}
+@font-face{font-family:"Fraunces";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/fraunces-latin-700-normal.woff2") format("woff2");}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url("fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");}
+/* Lab 04 landing page. Tokens match the course platform (platform/assets/site.css). */
+
+:root {
+  --bg: #f3efe6;
+  --surface: #fffdf8;
+  --surface2: #efe8db;
+  --ink: #1c2421;
+  --muted: #5c675f;
+  --accent: #0f6b5c;
+  --accent-hover: #0b5347;
+  --accent-soft: #d7efe8;
+  --line: #d5cdc0;
+  --ok: #1f7a4c;
+  --ok-bg: #e4f5eb;
+  --err: #a33b3b;
+  --err-bg: #f8e6e6;
+  --radius: 12px;
+  --shadow: 0 10px 30px rgba(28, 36, 33, 0.06);
+  --font: "Source Sans 3", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --display: "Fraunces", Georgia, "Songti SC", "SimSun", serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --max: 1000px;
+  --max-wide: 1240px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12100c; --surface: #1b1915; --surface2: #26231d; --ink: #ece7dc; --muted: #a8a294;
+    --accent: #4ec3ae; --accent-hover: #6fd4c1; --accent-soft: #1d3a34; --line: #37332b;
+    --ok: #5fce93; --ok-bg: #16301f; --err: #ef8f8f; --err-bg: #3a1f1f;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12100c; --surface: #1b1915; --surface2: #26231d; --ink: #ece7dc; --muted: #a8a294;
+  --accent: #4ec3ae; --accent-hover: #6fd4c1; --accent-soft: #1d3a34; --line: #37332b;
+  --ok: #5fce93; --ok-bg: #16301f; --err: #ef8f8f; --err-bg: #3a1f1f;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--bg); }   /* the canvas follows the theme (an embedded lesson iframe never falls back to white) */
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.6 var(--font);
+}
+a { color: var(--accent); }
+a:hover { color: var(--accent-hover); }
+img { max-width: 100%; height: auto; display: block; }
+code, pre { font-family: var(--mono); font-size: 0.88em; }
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 16px; }
+.wrap-wide { max-width: var(--max-wide); }   /* the lesson player section leaves the narrow reading column */
+
+/* header + nav */
+.top { border-bottom: 1px solid var(--line); background: var(--surface); position: sticky; top: 0; z-index: 5; }
+.top .wrap { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; align-items: center; justify-content: space-between; padding-top: 0.6rem; padding-bottom: 0.6rem; }
+.crumb { font-size: 0.9rem; color: var(--muted); }
+.crumb strong { color: var(--ink); }
+.toc { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; font-size: 0.92rem; align-items: center; }
+.toc a { text-decoration: none; color: var(--muted); }
+.toc a:hover { color: var(--accent); }
+
+.hero { padding: 2.2rem 0 0.6rem; }
+.eyebrow { font: 500 0.78rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 0; }
+h1 { font: 700 clamp(2rem, 5vw, 2.8rem)/1.1 var(--display); margin: 0.3rem 0 0.6rem; }
+.lead { font-size: 1.12rem; color: var(--muted); max-width: 46rem; margin: 0; }
+h2 { font: 700 1.6rem/1.2 var(--display); margin: 0 0 0.8rem; }
+h3 { font-size: 1.1rem; margin: 1.4rem 0 0.4rem; }
+
+section { padding: 2rem 0 0.5rem; scroll-margin-top: 4rem; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.2rem 1.3rem; }
+
+/* animated lessons: the player of lesson-animator in a wide, rounded frame (it reports its height; no inner scrollbar) */
+#lessons { padding-top: 2.4rem; }
+.lessons-head { padding: 1.1rem 1.4rem 1.2rem; margin-bottom: 1rem; border-radius: var(--radius); }
+.lessons-head h2 { margin: 0 0 0.35rem; }
+.lessons-head p { margin: 0; color: var(--muted); max-width: 60rem; }
+.lessons-card { padding: 0.8rem; border-radius: var(--radius); }
+.lesson-player { display: block; width: 100%; min-height: 700px; border: 0; border-radius: 8px; background: var(--surface); }
+.meta { margin: 0.7rem 0 0; color: var(--muted); font-size: 0.95rem; }
+.meta strong { color: var(--ink); }
+
+.btns { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; }
+.btn { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.5rem 0.9rem; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-decoration: none; font-weight: 600; font-size: 0.95rem; cursor: pointer; }
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.primary:hover { background: var(--accent-hover); color: #fff; }
+
+/* lab */
+.lab-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1.2rem; align-items: center; }
+.lab-grid img { border-radius: 8px; border: 1px solid var(--line); }
+.lab-grid ul { margin: 0.4rem 0 0; padding-left: 1.2rem; }
+@media (max-width: 760px) { .lab-grid { grid-template-columns: 1fr; } }
+
+/* quiz */
+.quiz ol { padding-left: 1.3rem; margin: 0; }
+.quiz li { margin-bottom: 1.2rem; }
+.quiz .q { font-weight: 600; margin-bottom: 0.35rem; }
+.quiz label { display: block; padding: 0.35rem 0.6rem; border-radius: 6px; cursor: pointer; }
+.quiz label:hover { background: var(--surface2); }
+.quiz input { margin-right: 0.5rem; }
+.quiz .good { background: var(--ok-bg); }
+.quiz .bad { background: var(--err-bg); }
+.quiz .why { font-size: 0.92rem; color: var(--muted); margin: 0.3rem 0 0 0.6rem; }
+.quiz .score { font-weight: 700; margin-left: 0.6rem; }
+
+/* rendered markdown (Track A) */
+.md table { border-collapse: collapse; margin: 0.6rem 0 1rem; font-size: 0.93rem; display: block; overflow-x: auto; }
+.md th, .md td { border-bottom: 1px solid var(--line); padding: 0.35rem 0.6rem; text-align: left; }
+.md pre { background: #1c2421; color: #f3efe6; padding: 0.9rem 1rem; border-radius: 8px; overflow-x: auto; line-height: 1.45; }
+.md code { background: var(--surface2); padding: 0.05rem 0.3rem; border-radius: 4px; }
+.md pre code { background: none; padding: 0; }
+.md h1 { display: none; }
+.md h2 { font-size: 1.3rem; margin-top: 1.6rem; }
+
+.files { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.6rem; margin: 0.6rem 0 1rem; }
+.files a { display: block; padding: 0.6rem 0.8rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); text-decoration: none; color: var(--ink); }
+.files a:hover { border-color: var(--accent); }
+.files small { display: block; color: var(--muted); }
+
+details summary { cursor: pointer; font-weight: 600; }
+.transcript h3 { margin-top: 1.2rem; }
+
+footer { margin-top: 3rem; padding: 1.5rem 0 2.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+
+/* language switcher (EN | FR | 中文 pill) + light/dark theme toggle */
+.langs { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; vertical-align: middle; }
+.langs a { padding: 0 0.6rem; text-decoration: none; color: var(--muted); font-size: 0.92rem; font-weight: 600; line-height: 1.7; }
+.langs a:hover { color: var(--accent); }
+.langs a.on { background: var(--ink); color: var(--bg); }
+.theme-toggle { font: inherit; font-size: 0.92rem; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 0 0.7rem; cursor: pointer; }
+.theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+/* the same pill inside the lab page header (platform chrome) */
+.site-nav .langs { margin-left: 0.4rem; }
+.site-nav .langs a { color: var(--muted, #5c675f); }
+.site-nav .langs a.on { background: var(--ink, #1c2421); color: var(--bg, #f3efe6); }
+
+/* =====================================================================
+   Mobile-first UI/UX upgrade (2026-12-22) — shell ergonomics
+   Applied to: eda-pattern_matching-module-lab3 / -lab4 / eda-compaction-module-lab6
+   UI/HTML/CSS/JS only. Zero TTS regeneration.
+   ===================================================================== */
+
+/* --- Safety net: the page never scrolls horizontally --- */
+html, body { overflow-x: hidden; max-width: 100%; }
+
+/* --- Inline code / pre / tables must wrap or scroll, never overflow the viewport --- */
+.md code { overflow-wrap: break-word; word-break: break-word; }
+.md pre { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.md pre code { overflow-wrap: normal; word-break: normal; white-space: pre; }
+.md table { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; display: block; }
+.files a { overflow-wrap: break-word; word-break: break-word; }
+
+/* --- CJK badge-width fix: the 中文 pill never overflows or clips --- */
+.langs a[hreflang="zh"], .langs a[lang="zh"],
+.toc nav.langs a[hreflang="zh"], nav.langs a[hreflang="zh"] {
+  min-width: 2.6rem;
+  text-align: center;
+  padding-left: 0.7rem;
+  padding-right: 0.7rem;
+  white-space: nowrap;
+}
+.langs, .toc nav.langs, nav.langs { max-width: 100%; flex-shrink: 0; }
+
+/* --- Touch targets: all interactive elements ≥ 44px at ≤640px --- */
+@media (max-width: 640px) {
+  .btn, .toc a, .langs a, nav.langs a, .theme-toggle, #theme-toggle,
+  .files a, details summary, .quiz label {
+    min-height: 44px;
+    touch-action: manipulation;
+  }
+  .btn, .toc a, .langs a, nav.langs a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .theme-toggle, #theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+  }
+}
+
+/* --- Compact wrapped mobile header at ≤640px --- */
+@media (max-width: 640px) {
+  .top { position: static; } /* sticky header eats too much vertical space on phones */
+  .top .wrap {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.4rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+  .crumb { font-size: 0.82rem; }
+  .toc {
+    gap: 0.15rem 0.6rem;
+    font-size: 0.85rem;
+    align-items: center;
+  }
+  .toc a { padding: 0.2rem 0.3rem; }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  /* lang pill + theme toggle share a row, centered */
+  .langs, .toc nav.langs, nav.langs { flex-shrink: 0; }
+  .theme-toggle, #theme-toggle { flex-shrink: 0; }
+  .hero { padding: 1.2rem 0 0.4rem; }
+  h1 { font-size: clamp(1.5rem, 7vw, 2rem); }
+  .lead { font-size: 1rem; }
+  section { padding: 1.2rem 0 0.4rem; scroll-margin-top: 0.5rem; }
+  .card { padding: 0.9rem 1rem; }
+  .wrap { padding: 0 12px; }
+}
+
+/* --- Lesson player iframe: fluid on mobile, JS-sized (ResizeObserver) --- */
+.lesson-player { min-height: 420px; }
+@media (max-width: 640px) {
+  .lesson-player { min-height: 380px; }
+  .lessons-card { padding: 0.4rem; }
+  .lessons-head { padding: 0.8rem 1rem 0.9rem; }
+}
+
+/* --- Landscape phone (844x390): tighten vertical rhythm --- */
+@media (max-width: 900px) and (max-height: 500px) {
+  .top { position: static; }
+  .hero { padding: 0.8rem 0 0.3rem; }
+  section { padding: 0.8rem 0 0.3rem; }
+  h1 { font-size: clamp(1.3rem, 4vw, 1.8rem); }
+}
+
+/* v5.10.0 (2026-12-22): full-bleed lessons player section at <=640px.
+   Strip .wrap-wide + .lessons-card padding/border so the embedded player
+   iframe reaches ~96% of the viewport width (stage inside is already
+   full-bleed via lesson-animator v5.10.0 engine CSS). */
+@media (max-width: 640px) {
+  #lessons .wrap-wide { padding-left: 4px; padding-right: 4px; }
+  .lessons-card { padding: 0; border-left: 0; border-right: 0; border-radius: 0; }
+  .lessons-head { margin-left: 4px; margin-right: 4px; }
+  .lesson-player { border-radius: 0; }
+}
+
+/* v5.11.0 (2026-12-22): hybrid adaptive mobile video — iOS pseudo-fullscreen fallback +
+   automatic landscape theater mode (lesson-animator v5.11.0 engine chain). */
+html.pseudo-fs, html.pseudo-fs body { overflow: hidden; }
+.lesson-player.pseudo-fs { position: fixed; inset: 0; width: 100vw; height: 100dvh !important; min-height: 0 !important; z-index: 9999; border-radius: 0; }
+@media (orientation: landscape) and (max-height: 500px) {
+  .top { position: static; }
+  .hero { padding: 0.5rem 0 0.2rem; }
+  h1 { font-size: clamp(1.2rem, 3.5vw, 1.6rem); }
+  section { padding: 0.5rem 0 0.2rem; }
+  #lessons .wrap-wide { padding: 0; max-width: 100%; }
+  .lessons-head { display: none; }   /* theater: collapse the lessons title card */
+  .lessons-card { padding: 0; border: 0; border-radius: 0; }
+  .lesson-player { height: calc(100dvh - 6px) !important; min-height: 0 !important; border-radius: 0; }
+}

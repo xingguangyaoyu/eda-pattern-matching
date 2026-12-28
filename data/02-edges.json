@@ -1,0 +1,433 @@
+{
+  "id": "02-edges",
+  "num": "01",
+  "mode": "native-video",
+  "kicker": {
+    "zh": "几何基础 · 边记录",
+    "en": "GEOMETRY BASICS · EDGE RECORDS"
+  },
+  "title": {
+    "zh": "边与多边形",
+    "en": "Edges and Polygons"
+  },
+  "goal": {
+    "zh": "版图检查器看到的不是“一块矩形”，而是一条条带 owner 与 layer 的边。本课把每个轴对齐矩形拆成底、顶、左、右四条边记录（不合并），再按形状和层统计数量、长度、面积——后面宽度、间距、包围检查的地基。",
+    "en": "A checker sees edge records with an owner and a layer, not a solid block. This lesson turns every axis-aligned rectangle into bottom, top, left and right records (never merged) and reports counts, lengths and areas per shape and layer — the base for width, space and enclosure checks."
+  },
+  "byline": {
+    "zh": "来稿：Su3037 · 中文为主，含完整英文版",
+    "en": "By Su3037 · Chinese first, with a full English edition"
+  },
+  "chips": [
+    {
+      "k": {
+        "zh": "时长",
+        "en": "Runtime"
+      },
+      "v": {
+        "zh": "5:41 主讲 · 另有 3 部短片",
+        "en": "5:41 main · 3 short films"
+      }
+    },
+    {
+      "k": {
+        "zh": "形式",
+        "en": "Format"
+      },
+      "v": {
+        "zh": "4 部影片 + 讲义 + 实验台",
+        "en": "4 films + notes + lab"
+      }
+    },
+    {
+      "k": {
+        "zh": "语言",
+        "en": "Languages"
+      },
+      "v": {
+        "zh": "中 / 英",
+        "en": "ZH / EN"
+      }
+    },
+    {
+      "k": {
+        "zh": "实践",
+        "en": "Practice"
+      },
+      "v": {
+        "zh": "8 挑战 · 7 题自测",
+        "en": "8 challenges · 7 quiz"
+      }
+    }
+  ],
+  "originUrl": "https://su3037.github.io/pattern-matching-lesson02-edges/",
+  "repoUrl": "https://github.com/Su3037/pattern-matching-lesson02-edges",
+  "author": "Su3037",
+  "license": {
+    "zh": "MIT + CC BY 4.0",
+    "en": "MIT + CC BY 4.0"
+  },
+  "video": {
+    "poster": "lessons/02-edges/media/concise.zh.jpg",
+    "burnInSubtitles": false,
+    "sources": {
+      "zh": "lessons/02-edges/media/concise.zh.mp4",
+      "en": "lessons/02-edges/media/concise.en.mp4"
+    },
+    "tracks": {
+      "zh": "lessons/02-edges/media/concise.zh.vtt",
+      "en": "lessons/02-edges/media/concise.en.vtt"
+    },
+    "chapters": [
+      {
+        "t": 0.0,
+        "title": {
+          "zh": "问题 · 开场",
+          "en": "The problem · Opening"
+        }
+      },
+      {
+        "t": 20.3,
+        "title": {
+          "zh": "问题 · 输入与输出",
+          "en": "The problem · Input and output"
+        }
+      },
+      {
+        "t": 68.35,
+        "title": {
+          "zh": "问题 · 一条记录",
+          "en": "The problem · One record"
+        }
+      },
+      {
+        "t": 89.15,
+        "title": {
+          "zh": "算法 · A 的四条记录",
+          "en": "The algorithm · A's four records"
+        }
+      },
+      {
+        "t": 114.4,
+        "title": {
+          "zh": "算法 · 伪代码",
+          "en": "The algorithm · Pseudocode"
+        }
+      },
+      {
+        "t": 147.65,
+        "title": {
+          "zh": "算法 · 执行表",
+          "en": "The algorithm · The execution table"
+        }
+      },
+      {
+        "t": 173.3,
+        "title": {
+          "zh": "算法 · 按层统计",
+          "en": "The algorithm · Per-layer statistics"
+        }
+      },
+      {
+        "t": 197.65,
+        "title": {
+          "zh": "为什么对 · 为什么对",
+          "en": "Why it works · Why it works"
+        }
+      },
+      {
+        "t": 223.2,
+        "title": {
+          "zh": "为什么对 · 复杂度",
+          "en": "Why it works · Complexity"
+        }
+      },
+      {
+        "t": 242.5,
+        "title": {
+          "zh": "反例 · 共享边",
+          "en": "Counterexamples · A shared side"
+        }
+      },
+      {
+        "t": 264.15,
+        "title": {
+          "zh": "反例 · 层是数据",
+          "en": "Counterexamples · The layer is data"
+        }
+      },
+      {
+        "t": 282.95,
+        "title": {
+          "zh": "边界 · 非法输入",
+          "en": "Limits · Invalid input"
+        }
+      },
+      {
+        "t": 301.35,
+        "title": {
+          "zh": "边界 · 多边形",
+          "en": "Limits · Polygons"
+        }
+      },
+      {
+        "t": 319.85,
+        "title": {
+          "zh": "小结 · 小结",
+          "en": "Summary · Summary"
+        }
+      }
+    ],
+    "notes": [
+      {
+        "zh": "4 条边记录不合并：相邻矩形共享的边仍各记一次。",
+        "en": "The four records are never merged: a shared side between two rectangles is still counted twice."
+      },
+      {
+        "zh": "每条记录带 owner 与 layer，可按形状或按层汇总。",
+        "en": "Every record carries an owner and a layer, so statistics can be grouped by shape or by layer."
+      },
+      {
+        "zh": "边记录只是几何事实，不包含任何 DRC 判断。",
+        "en": "Edge records are geometry only — no DRC verdict is attached yet."
+      }
+    ]
+  },
+  "takeaways": [
+    {
+      "zh": "每个轴对齐矩形拆成底、顶、左、右 4 条边记录（2 条水平、2 条垂直），不合并。",
+      "en": "Each axis-aligned rectangle expands into 4 edge records — 2 horizontal, 2 vertical — never merged."
+    },
+    {
+      "zh": "每条记录带 owner 和 layer；统计可以按形状或按层汇总。",
+      "en": "Every record carries an owner and a layer; counts, lengths and areas can be grouped by shape or by layer."
+    },
+    {
+      "zh": "后面的宽度、间距与包围检查，都建立在这份边记录清单之上。",
+      "en": "Width, spacing and enclosure checks later all run on this edge-record list."
+    }
+  ],
+  "lab": {
+    "title": {
+      "zh": "边记录实验台",
+      "en": "Edge-record lab bench"
+    },
+    "lead": {
+      "zh": "选中矩形、查看它的四条边记录，单步执行提取并对照实时读数；做完后再完成 8 个挑战。",
+      "en": "Pick a rectangle, inspect its four edge records, step through extraction against live counts — then take on the eight challenges."
+    },
+    "src": {
+      "zh": "lessons/02-edges/index.html?lang=zh",
+      "en": "lessons/02-edges/index.html?lang=en"
+    },
+    "embedCss": "lessons/02-edges/lab-embed.css",
+    "minH": 760
+  },
+  "quiz": {
+    "title": {
+      "zh": "课后自测",
+      "en": "Check your understanding"
+    },
+    "lead": {
+      "zh": "7 道小题，围绕边、记录、层与计数；选完答案立即给出对错与解释。",
+      "en": "Seven quick questions on edges, records, layers and counts — instant feedback and explanation."
+    },
+    "items": [
+      {
+        "q": {
+          "zh": "一个合法矩形产生几条边记录？",
+          "en": "How many edge records does one valid rectangle produce?"
+        },
+        "opts": [
+          {
+            "zh": "2",
+            "en": "2"
+          },
+          {
+            "zh": "4",
+            "en": "4"
+          },
+          {
+            "zh": "8",
+            "en": "8"
+          },
+          {
+            "zh": "取决于它的大小",
+            "en": "It depends on its size"
+          }
+        ],
+        "ans": 1,
+        "exp": {
+          "zh": "底、顶、左、右各一条：4 条，2 H 2 V。",
+          "en": "Bottom, top, left and right: 4 records, 2 H and 2 V."
+        }
+      },
+      {
+        "q": {
+          "zh": "A = (2,2)–(10,6) 的 top 记录是？",
+          "en": "The top record of A = (2,2)–(10,6) is…"
+        },
+        "opts": [
+          {
+            "zh": "H，(2,6) → (10,6)",
+            "en": "H, (2,6) → (10,6)"
+          },
+          {
+            "zh": "H，(10,6) → (2,6)",
+            "en": "H, (10,6) → (2,6)"
+          },
+          {
+            "zh": "V，(2,2) → (2,6)",
+            "en": "V, (2,2) → (2,6)"
+          },
+          {
+            "zh": "H，(2,2) → (10,2)",
+            "en": "H, (2,2) → (10,2)"
+          }
+        ],
+        "ans": 0,
+        "exp": {
+          "zh": "top 在 y1 = 6，是 H，按约定从左到右。",
+          "en": "top lies at y1 = 6, is H, and runs left to right by convention."
+        }
+      },
+      {
+        "q": {
+          "zh": "两个矩形共享一条边。主输出里这条边是？",
+          "en": "Two rectangles share a side. In the primary output that side is…"
+        },
+        "opts": [
+          {
+            "zh": "一条记录",
+            "en": "one record"
+          },
+          {
+            "zh": "两条记录，各有主人",
+            "en": "two records, one per owner"
+          },
+          {
+            "zh": "不输出",
+            "en": "not output"
+          },
+          {
+            "zh": "一条记录，主人写两个",
+            "en": "one record with two owners"
+          }
+        ],
+        "ans": 1,
+        "exp": {
+          "zh": "记录按主人分开，不合并。",
+          "en": "Records stay separate by owner; nothing is merged."
+        }
+      },
+      {
+        "q": {
+          "zh": "M1 上的 P 和 M2 上的 Q 坐标完全相同。一共几条记录？",
+          "en": "P on M1 and Q on M2 have identical coordinates. How many records?"
+        },
+        "opts": [
+          {
+            "zh": "4",
+            "en": "4"
+          },
+          {
+            "zh": "8",
+            "en": "8"
+          },
+          {
+            "zh": "6",
+            "en": "6"
+          },
+          {
+            "zh": "0（它们重叠）",
+            "en": "0 (they overlap)"
+          }
+        ],
+        "ans": 1,
+        "exp": {
+          "zh": "层是语义数据：两层各 4 条。重叠也不代表电气连接。",
+          "en": "The layer is semantic data: 4 on each layer. Overlap does not mean electrical connection either."
+        }
+      },
+      {
+        "q": {
+          "zh": "源课程例子里，面积和 94 是？",
+          "en": "In the source example, the area sum 94 is…"
+        },
+        "opts": [
+          {
+            "zh": "5 个形状面积分别相加",
+            "en": "the 5 shape areas added up"
+          },
+          {
+            "zh": "所有形状的并集面积",
+            "en": "the area of the union of all shapes"
+          },
+          {
+            "zh": "芯片面积",
+            "en": "the chip area"
+          },
+          {
+            "zh": "记录数 × 平均长度",
+            "en": "records × average length"
+          }
+        ],
+        "ans": 0,
+        "exp": {
+          "zh": "32 + 12 + 6 + 40 + 4 = 94，跨层重叠也各算一遍；芯片面积是 384。",
+          "en": "32 + 12 + 6 + 40 + 4 = 94, cross-layer overlaps counted on each layer; the chip area is 384."
+        }
+      },
+      {
+        "q": {
+          "zh": "只测“edge_count == 4n”能保证实现正确吗？",
+          "en": "Does testing only \"edge_count == 4n\" guarantee a correct implementation?"
+        },
+        "opts": [
+          {
+            "zh": "能",
+            "en": "Yes"
+          },
+          {
+            "zh": "不能：端点、边名、主人都可能错",
+            "en": "No: endpoints, sides and owners can still be wrong"
+          }
+        ],
+        "ans": 1,
+        "exp": {
+          "zh": "把 top 写在 y0 的实现也有 4n 条记录。",
+          "en": "An implementation that puts top at y0 also returns 4n records."
+        }
+      },
+      {
+        "q": {
+          "zh": "n 个矩形的提取时间复杂度是？",
+          "en": "The time complexity of extracting n rectangles is…"
+        },
+        "opts": [
+          {
+            "zh": "O(n)",
+            "en": "O(n)"
+          },
+          {
+            "zh": "O(n log n)",
+            "en": "O(n log n)"
+          },
+          {
+            "zh": "O(n²)",
+            "en": "O(n²)"
+          },
+          {
+            "zh": "O(4ⁿ)",
+            "en": "O(4ⁿ)"
+          }
+        ],
+        "ans": 0,
+        "exp": {
+          "zh": "每个矩形固定 4 次追加；排序 k 个层名另算 O(k log k)。",
+          "en": "A fixed 4 appends per rectangle; sorting k layer names adds O(k log k)."
+        }
+      }
+    ]
+  }
+}

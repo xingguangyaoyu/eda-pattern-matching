@@ -1,0 +1,98 @@
+WEBVTT
+
+a01-1
+00:00:00.600 --> 00:00:07.400
+The concise film gave the algorithm. This one asks: which claims fail on one small counterexample?
+
+a01-2
+00:00:07.400 --> 00:00:11.733
+Each section answers with a small example you can check by hand.
+
+a02-1
+00:00:12.533 --> 00:00:17.333
+This lesson: H records run left to right, V records bottom to top.
+
+a02-2
+00:00:17.333 --> 00:00:25.356
+A counter-clockwise walk would run top right to left and left top to bottom: a different convention.
+
+a02-3
+00:00:25.356 --> 00:00:32.822
+These four records carry no outward normal. If you need one, derive it and label it.
+
+a03-1
+00:00:33.622 --> 00:00:39.756
+The source pseudocode writes edges ← ∪ {top, bottom, left, right}.
+
+a03-2
+00:00:39.756 --> 00:00:46.667
+The code actually concatenates: two identical rectangles with different ids give 8 records.
+
+a03-3
+00:00:46.667 --> 00:00:52.533
+A union would keep only 4 segments and lose the owners. This lesson teaches concatenation.
+
+a04-1
+00:00:53.333 --> 00:01:00.911
+The source browser code writes edgeCount = shapes.length × 4 and builds no edges.
+
+a04-2
+00:01:00.911 --> 00:01:07.156
+A buggy implementation that writes top at y0 also has 20 records, 10 H and 10 V.
+
+a04-3
+00:01:07.156 --> 00:01:13.733
+Only comparing owner, side and endpoints record by record finds its 5 wrong tops.
+
+a05-1
+00:01:14.533 --> 00:01:20.556
+The source Python width() is int(x1 − x0), with no input check.
+
+a05-2
+00:01:20.556 --> 00:01:27.800
+With x1 = 10.5 the width silently becomes 8; with x1 = 2 the width is 0 and 4 edges are still produced.
+
+a05-3
+00:01:27.800 --> 00:01:34.267
+This lesson: coordinates must be integer DBU and width and height positive, or it is an error.
+
+a06-1
+00:01:35.067 --> 00:01:39.311
+An empty layout declares three layers: M1, M2, VIA.
+
+a06-2
+00:01:39.311 --> 00:01:45.778
+It observes 0 layers: count layers from the shapes, not from the palette.
+
+a07-1
+00:01:46.578 --> 00:01:52.044
+Translate: every endpoint moves; lengths, areas and the count do not.
+
+a07-2
+00:01:52.044 --> 00:01:57.844
+Integer scale k = 2: lengths × 2, areas × 4. A goes from 32 to 128.
+
+a07-3
+00:01:57.844 --> 00:02:04.200
+Rotate 90°: H and V swap, bottom becomes right. Still 20 records.
+
+a08-1
+00:02:05.000 --> 00:02:10.133
+Hide M1: 8 records visible, the layout still has 20.
+
+a08-2
+00:02:10.133 --> 00:02:15.378
+Label both; never report the visible count as the total.
+
+a09-1
+00:02:16.178 --> 00:02:22.978
+This lesson takes no unions, decides no connectivity, checks no rules and handles no polygons.
+
+a09-2
+00:02:22.978 --> 00:02:28.444
+D with width 1 is valid; whether it is wide enough is the next lesson's question.
+
+a09-3
+00:02:28.444 --> 00:02:33.467
+Next lesson: use these records to find facing edges and measure spacing.
+

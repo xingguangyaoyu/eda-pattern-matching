@@ -1,0 +1,353 @@
+{
+  "id": "04-region",
+  "num": "03",
+  "mode": "stage-embed",
+  "kicker": {
+    "zh": "同层检查 · 最小宽度",
+    "en": "SAME-LAYER CHECK · MIN WIDTH"
+  },
+  "title": {
+    "zh": "单层区域：最小宽度",
+    "en": "Single-layer Region (Width)"
+  },
+  "goal": {
+    "zh": "单个图形只看它自己：宽度取两条边里较短的那条（thin，而不是面积）；严格小于下限才算违规，等于下限合格；限制按图形所在的层取，最后写出标记。",
+    "en": "A shape on its own: width is the shorter of its two sides (thin, not area); strictly below the limit fails and equal to the limit passes; the limit comes from the shape's own layer; then the marker is written."
+  },
+  "byline": {
+    "zh": "来稿：Capeur · 英 / 法 / 中三语",
+    "en": "By Capeur · English / French / Chinese"
+  },
+  "chips": [
+    {
+      "k": {
+        "zh": "时长",
+        "en": "Runtime"
+      },
+      "v": {
+        "zh": "10:37 · 5 段动画",
+        "en": "10:37 · 5 parts"
+      }
+    },
+    {
+      "k": {
+        "zh": "形式",
+        "en": "Format"
+      },
+      "v": {
+        "zh": "动画课 + 浏览器实验 + 测验",
+        "en": "Animated lesson + browser lab + quiz"
+      }
+    },
+    {
+      "k": {
+        "zh": "语言",
+        "en": "Languages"
+      },
+      "v": {
+        "zh": "EN / FR / 中",
+        "en": "EN / FR / ZH"
+      }
+    },
+    {
+      "k": {
+        "zh": "前置",
+        "en": "Prerequisite"
+      },
+      "v": {
+        "zh": "边记录 · 间距规则",
+        "en": "Edge records · spacing rule"
+      }
+    }
+  ],
+  "originUrl": "https://capeur.github.io/eda-pattern_matching-module-lab4/",
+  "repoUrl": "https://github.com/capeur/eda-pattern_matching-module-lab4",
+  "author": "Capeur",
+  "license": {
+    "zh": "改编自 EDA Learning · CC BY 4.0",
+    "en": "Adapted from EDA Learning · CC BY 4.0"
+  },
+  "stageEmbed": {
+    "src": {
+      "zh": "lessons/04-region/zh/lessons/index.html",
+      "en": "lessons/04-region/lessons/index.html"
+    },
+    "embedCss": "lessons/04-region/stage-embed.css",
+    "langMode": "reload",
+    "minH": 620
+  },
+  "takeaways": [
+    {
+      "zh": "宽度取矩形两条边里较短的一条（thin），与面积无关。",
+      "en": "Width is the shorter of the rectangle's two sides (thin), not its area."
+    },
+    {
+      "zh": "严格小于所在层的下限才违规；等于下限合格。",
+      "en": "A shape fails only when strictly below its own layer's limit; equal to the limit passes."
+    },
+    {
+      "zh": "宽度检查只看图形自身，不依赖别的图形。",
+      "en": "The width check looks at each shape on its own, with no other shape involved."
+    }
+  ],
+  "lab": {
+    "title": {
+      "zh": "单层区域实验",
+      "en": "Region-width lab"
+    },
+    "lead": {
+      "zh": "拖动或选择图形，量出短边得到宽度，按所在层的下限判断是否记录标记；十个挑战检查你记录的结果。",
+      "en": "Select or drag a shape, measure its shorter side and decide whether it fails its layer's limit; ten challenges check the markers you record."
+    },
+    "src": {
+      "zh": "lessons/04-region/zh/tools/single-layer-region/index.html",
+      "en": "lessons/04-region/tools/single-layer-region/index.html"
+    },
+    "embedCss": "lessons/04-region/lab-embed.css",
+    "minH": 720
+  },
+  "quiz": {
+    "title": {
+      "zh": "课后自测",
+      "en": "Check your understanding"
+    },
+    "lead": {
+      "zh": "8 道题，覆盖最小宽度、严格小于与按层取限；提交后逐题查看对错与解释。",
+      "en": "Eight questions on minimum width, strictly-below failures and per-layer limits — submit to see explanations."
+    },
+    "items": [
+      {
+        "q": {
+          "zh": "在标准芯片上，match_width 跨所有图层返回多少个宽度标记？",
+          "en": "On the canonical chip, how many width markers does match_width return across all layers?"
+        },
+        "opts": [
+          {
+            "zh": "0",
+            "en": "0"
+          },
+          {
+            "zh": "1",
+            "en": "1"
+          },
+          {
+            "zh": "2",
+            "en": "2"
+          },
+          {
+            "zh": "5",
+            "en": "5"
+          }
+        ],
+        "ans": 1,
+        "exp": {
+          "zh": "只有 D 违规（thin 1 < min_width[M1] 3）；A（thin 4）、B（thin 3 = 限制）、C（M2，thin 4）和 V（VIA，thin 2 = 限制）全部通过，因此恰好 1 个标记（检查器：match/canonical_all）。",
+          "en": "Only D violates (thin 1 < min_width[M1] 3); A (thin 4), B (thin 3 = limit), C (M2, thin 4) and V (VIA, thin 2 = limit) all pass, so exactly 1 marker (checker: match/canonical_all)."
+        }
+      },
+      {
+        "q": {
+          "zh": "在标准芯片上，哪个图形获得宽度标记？",
+          "en": "Which shape receives the width marker on the canonical chip?"
+        },
+        "opts": [
+          {
+            "zh": "A",
+            "en": "A"
+          },
+          {
+            "zh": "B",
+            "en": "B"
+          },
+          {
+            "zh": "D",
+            "en": "D"
+          },
+          {
+            "zh": "V",
+            "en": "V"
+          }
+        ],
+        "ans": 2,
+        "exp": {
+          "zh": "D 在 M1 上是 1x6：thin = min(1, 6) = 1 < min_width[M1] 3，因此唯一的标记在 D 上（检查器：match/canonical_all，quiz/q2 会重新计算）。",
+          "en": "D is 1x6 on M1: thin = min(1, 6) = 1 < min_width[M1] 3, so the single marker is on D (checker: match/canonical_all, quiz/q2 recomputes it)."
+        }
+      },
+      {
+        "q": {
+          "zh": "在标准芯片上，图层 M1 的 min_width 是多少？",
+          "en": "What is min_width for layer M1 on the canonical chip?"
+        },
+        "opts": [
+          {
+            "zh": "2",
+            "en": "2"
+          },
+          {
+            "zh": "3",
+            "en": "3"
+          },
+          {
+            "zh": "4",
+            "en": "4"
+          },
+          {
+            "zh": "1",
+            "en": "1"
+          }
+        ],
+        "ans": 1,
+        "exp": {
+          "zh": "tiny_patterns.json 的规则块将 min_width M1 设为 3（检查器：quiz/q3 从 JSON 中重新计算）。",
+          "en": "The rules block of tiny_patterns.json sets min_width M1 = 3 (checker: quiz/q3 recomputes it from the JSON)."
+        }
+      },
+      {
+        "q": {
+          "zh": "D 在 M1 上是 1x6。它的宽度标记携带什么值？",
+          "en": "D is 1x6 on M1. What value does its width marker carry?"
+        },
+        "opts": [
+          {
+            "zh": "6",
+            "en": "6"
+          },
+          {
+            "zh": "1",
+            "en": "1"
+          },
+          {
+            "zh": "3",
+            "en": "3"
+          },
+          {
+            "zh": "7",
+            "en": "7"
+          }
+        ],
+        "ans": 1,
+        "exp": {
+          "zh": "标记值是 thin = min(w, h) = min(1, 6) = 1，而不是高度 6，也不是面积 6（检查器：func/thin_D、match/canonical_all）。",
+          "en": "The marker value is thin = min(w, h) = min(1, 6) = 1, not the height 6 and not the area 6 (checker: func/thin_D, match/canonical_all)."
+        }
+      },
+      {
+        "q": {
+          "zh": "B 在 M1 上是 4x3，min_width[M1] 为 3。B 会产生宽度标记吗？",
+          "en": "B is 4x3 on M1 and min_width[M1] is 3. Does B produce a width marker?"
+        },
+        "opts": [
+          {
+            "zh": "是：thin 3 < 限制 3",
+            "en": "Yes: thin 3 < limit 3"
+          },
+          {
+            "zh": "否：thin 3 等于限制 3，相等通过",
+            "en": "No: thin 3 equals the limit 3, and equality passes"
+          },
+          {
+            "zh": "是：面积 12 > 3",
+            "en": "Yes: area 12 > 3"
+          },
+          {
+            "zh": "否：B 在 M2 上",
+            "en": "No: B is on M2"
+          }
+        ],
+        "ans": 1,
+        "exp": {
+          "zh": "比较是严格的（thin < 限制）；B 的 thin = min(4, 3) = 3 等于限制 3，所以 B 通过（检查器：match/canonical_all，quiz/q5 重新计算 thin 和限制）。",
+          "en": "The comparison is strict (thin < limit); B's thin = min(4, 3) = 3 equals the limit 3, so B passes (checker: match/canonical_all, quiz/q5 recomputes thin and the limit)."
+        }
+      },
+      {
+        "q": {
+          "zh": "ex_area_pitfall.json：G 在 M1 上是 1x100（面积 100），min_width[M1] 为 3。match_width 返回什么？",
+          "en": "ex_area_pitfall.json: G is 1x100 on M1 (area 100) and min_width[M1] is 3. What does match_width return?"
+        },
+        "opts": [
+          {
+            "zh": "无标记：面积 100 通过",
+            "en": "No marker: area 100 passes"
+          },
+          {
+            "zh": "一个值为 100 的标记",
+            "en": "One marker with value 100"
+          },
+          {
+            "zh": "一个值为 1 的标记",
+            "en": "One marker with value 1"
+          },
+          {
+            "zh": "两个标记",
+            "en": "Two markers"
+          }
+        ],
+        "ans": 2,
+        "exp": {
+          "zh": "度量是 thin = min(w, h) = min(1, 100) = 1，而不是面积：1 < 3 违规，因此一个值为 1 的标记（检查器：match/ex_area_pitfall、match/p2_area_pitfall）。",
+          "en": "The metric is thin = min(w, h) = min(1, 100) = 1, not the area: 1 < 3 violates, so one marker with value 1 (checker: match/ex_area_pitfall, match/p2_area_pitfall)."
+        }
+      },
+      {
+        "q": {
+          "zh": "ex_per_layer.json：P 在 M1 上（thin 4），Q 在 M2 上（thin 4）；min_width 为 {M1: 3, M2: 5}。哪个图形被标记，以及使用哪个限制？",
+          "en": "ex_per_layer.json: P is on M1 (thin 4) and Q on M2 (thin 4); min_width is {M1: 3, M2: 5}. Which shape is flagged, and with which limit?"
+        },
+        "opts": [
+          {
+            "zh": "P，使用限制 3",
+            "en": "P, with limit 3"
+          },
+          {
+            "zh": "Q，使用 M2 自身的限制 5",
+            "en": "Q, with M2's own limit 5"
+          },
+          {
+            "zh": "两个都使用限制 3",
+            "en": "Both, with limit 3"
+          },
+          {
+            "zh": "都不",
+            "en": "Neither"
+          }
+        ],
+        "ans": 1,
+        "exp": {
+          "zh": "每个图形都按其自身图层的限制判定：P（M1）4 >= 3 通过，尽管它会在 M2 的 5 下失败；Q（M2）使用 M2 自身的限制 5 被标记（检查器：match/ex_per_layer、match/p3_per_layer）。",
+          "en": "Each shape is judged by its OWN layer's limit: P (M1) passes 4 >= 3 although it would fail M2's 5; Q (M2) is flagged with M2's own limit 5 (checker: match/ex_per_layer, match/p3_per_layer)."
+        }
+      },
+      {
+        "q": {
+          "zh": "一个图形位于没有 min_width 规则的图层上。会发生什么？",
+          "en": "A shape sits on a layer that has no min_width rule. What happens to it?"
+        },
+        "opts": [
+          {
+            "zh": "它以限制 0 被标记",
+            "en": "It is flagged with limit 0"
+          },
+          {
+            "zh": "它被跳过：无标记",
+            "en": "It is skipped: no marker"
+          },
+          {
+            "zh": "它使匹配器崩溃",
+            "en": "It crashes the matcher"
+          },
+          {
+            "zh": "它使用 M1 的限制",
+            "en": "It uses M1's limit"
+          }
+        ],
+        "ans": 1,
+        "exp": {
+          "zh": "没有 min_width 条目的图层被跳过：不存在限制，因此无法产生标记（检查器：match/p4_no_rule、match/ex_no_rule，quiz/q8 会重新计算）。",
+          "en": "A layer without a min_width entry is skipped: no limit exists, so no marker can be produced (checker: match/p4_no_rule, match/ex_no_rule, quiz/q8 recomputes it)."
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,353 @@
+{
+  "id": "03-edge-pair",
+  "num": "02",
+  "mode": "stage-embed",
+  "kicker": {
+    "zh": "同层检查 · 最小间距",
+    "en": "SAME-LAYER CHECK · MIN SPACE"
+  },
+  "title": {
+    "zh": "单层边对：最小间距",
+    "en": "Single-layer Edge Pair (Space)"
+  },
+  "goal": {
+    "zh": "同一层上两个图形的“相对边”：谁算邻居（同层、投影有正长度）、间距怎么量、什么时候小于层的下限，以及违规时写下的那条标记。",
+    "en": "Facing edges of two shapes on one layer: who counts as a neighbour (same layer, positive overlap of projections), how the gap is measured, when it falls under the layer's limit, and the marker written on failure."
+  },
+  "byline": {
+    "zh": "来稿：Capeur · 英 / 法 / 中三语",
+    "en": "By Capeur · English / French / Chinese"
+  },
+  "chips": [
+    {
+      "k": {
+        "zh": "时长",
+        "en": "Runtime"
+      },
+      "v": {
+        "zh": "10:38 · 5 段动画",
+        "en": "10:38 · 5 parts"
+      }
+    },
+    {
+      "k": {
+        "zh": "形式",
+        "en": "Format"
+      },
+      "v": {
+        "zh": "动画课 + 浏览器实验 + 测验",
+        "en": "Animated lesson + browser lab + quiz"
+      }
+    },
+    {
+      "k": {
+        "zh": "语言",
+        "en": "Languages"
+      },
+      "v": {
+        "zh": "EN / FR / 中",
+        "en": "EN / FR / ZH"
+      }
+    },
+    {
+      "k": {
+        "zh": "前置",
+        "en": "Prerequisite"
+      },
+      "v": {
+        "zh": "边与多边形",
+        "en": "Edges and polygons"
+      }
+    }
+  ],
+  "originUrl": "https://capeur.github.io/eda-pattern_matching-module-lab3/",
+  "repoUrl": "https://github.com/capeur/eda-pattern_matching-module-lab3",
+  "author": "Capeur",
+  "license": {
+    "zh": "改编自 EDA Learning · CC BY 4.0",
+    "en": "Adapted from EDA Learning · CC BY 4.0"
+  },
+  "stageEmbed": {
+    "src": {
+      "zh": "lessons/03-edge-pair/zh/lessons/index.html",
+      "en": "lessons/03-edge-pair/lessons/index.html"
+    },
+    "embedCss": "lessons/03-edge-pair/stage-embed.css",
+    "langMode": "reload",
+    "minH": 620
+  },
+  "takeaways": [
+    {
+      "zh": "只有同层的两个图形才可能成为候选对；跨层的边不参与间距检查。",
+      "en": "Only two shapes on the same layer can form a candidate pair; cross-layer edges never take part in the space check."
+    },
+    {
+      "zh": "候选对要求纵向投影严格重叠：只在端点相切不算邻居。",
+      "en": "A candidate pair needs strict overlap of the y-projections; touching at an endpoint is not a neighbour."
+    },
+    {
+      "zh": "间距按相对边测量；严格小于层的下限才写出标记，等于下限合格。",
+      "en": "The gap is measured between facing edges; a marker is written only when it is strictly below the layer limit."
+    }
+  ],
+  "lab": {
+    "title": {
+      "zh": "单层边对实验",
+      "en": "Edge-pair lab"
+    },
+    "lead": {
+      "zh": "在芯片上选择两个图形，测量相对边之间的间距并记录标记；十个挑战检查你自己构建的结果。",
+      "en": "Pick two shapes on the chip, measure the gap between facing edges and record markers; ten challenges check the result you build yourself."
+    },
+    "src": {
+      "zh": "lessons/03-edge-pair/zh/tools/single-layer-edge-pair/index.html",
+      "en": "lessons/03-edge-pair/tools/single-layer-edge-pair/index.html"
+    },
+    "embedCss": "lessons/03-edge-pair/lab-embed.css",
+    "minH": 720
+  },
+  "quiz": {
+    "title": {
+      "zh": "课后自测",
+      "en": "Check your understanding"
+    },
+    "lead": {
+      "zh": "8 道题，覆盖间距规则、候选对与标记计数；提交后逐题查看对错与解释。",
+      "en": "Eight questions on the spacing rule, candidate pairs and marker counts — submit to see explanations."
+    },
+    "items": [
+      {
+        "q": {
+          "zh": "在标准芯片上，M1 层上 A 和 B 之间的水平间距是多少？",
+          "en": "On the canonical chip, what is the horizontal gap between A and B on M1?"
+        },
+        "opts": [
+          {
+            "zh": "1",
+            "en": "1"
+          },
+          {
+            "zh": "2",
+            "en": "2"
+          },
+          {
+            "zh": "0",
+            "en": "0"
+          },
+          {
+            "zh": "8",
+            "en": "8"
+          }
+        ],
+        "ans": 0,
+        "exp": {
+          "zh": "A.x1 = 10 且 B.x0 = 11，y 投影严格重叠，所以间距是 11 - 10 = 1（检查器：gap/gap_ab）。",
+          "en": "A.x1 = 10 and B.x0 = 11 with strictly overlapping y-projections, so the gap is 11 - 10 = 1 (checker: gap/gap_ab)."
+        }
+      },
+      {
+        "q": {
+          "zh": "标准芯片上 M1 层的 min_space 是多少？",
+          "en": "What is min_space for layer M1 on the canonical chip?"
+        },
+        "opts": [
+          {
+            "zh": "2",
+            "en": "2"
+          },
+          {
+            "zh": "1",
+            "en": "1"
+          },
+          {
+            "zh": "3",
+            "en": "3"
+          },
+          {
+            "zh": "0",
+            "en": "0"
+          }
+        ],
+        "ans": 0,
+        "exp": {
+          "zh": "tiny_patterns.json 的 rules 块设定 min_space M1 = 2（检查器：quiz/q2 从 JSON 重新计算）。",
+          "en": "The rules block of tiny_patterns.json sets min_space M1 = 2 (checker: quiz/q2 recomputes it from the JSON)."
+        }
+      },
+      {
+        "q": {
+          "zh": "match_space 为标准芯片的 M1 层返回多少个间距标记？",
+          "en": "How many space markers does match_space return for M1 on the canonical chip?"
+        },
+        "opts": [
+          {
+            "zh": "1",
+            "en": "1"
+          },
+          {
+            "zh": "0",
+            "en": "0"
+          },
+          {
+            "zh": "3",
+            "en": "3"
+          },
+          {
+            "zh": "2",
+            "en": "2"
+          }
+        ],
+        "ans": 0,
+        "exp": {
+          "zh": "只有 A-B 违规（间距 1 < 2）；B-D 间距 3 和 A-D 间距 8 通过，所以恰好 1 个标记：{A,B} 值 1 限制 2（检查器：match/canonical_m1）。",
+          "en": "Only A-B violates (gap 1 < 2); B-D gap 3 and A-D gap 8 pass, so exactly 1 marker: {A,B} value 1 limit 2 (checker: match/canonical_m1)."
+        }
+      },
+      {
+        "q": {
+          "zh": "标准芯片上 M1 层 B 和 D 之间的水平间距是多少？",
+          "en": "What is the horizontal gap between B and D on M1 (canonical chip)?"
+        },
+        "opts": [
+          {
+            "zh": "3",
+            "en": "3"
+          },
+          {
+            "zh": "1",
+            "en": "1"
+          },
+          {
+            "zh": "8",
+            "en": "8"
+          },
+          {
+            "zh": "2",
+            "en": "2"
+          }
+        ],
+        "ans": 0,
+        "exp": {
+          "zh": "B.x1 = 15 且 D.x0 = 18，所以间距是 18 - 15 = 3；3 >= min_space 2 通过，所以这一对不产生标记（检查器：gap/gap_bd）。",
+          "en": "B.x1 = 15 and D.x0 = 18, so the gap is 18 - 15 = 3; 3 >= min_space 2 passes, so this pair produces no marker (checker: gap/gap_bd)."
+        }
+      },
+      {
+        "q": {
+          "zh": "ex_touching.json：两个 M1 图形在 x 方向相接（间距 0）且 y 投影重叠，min_space 是 2。match_space 返回什么？",
+          "en": "ex_touching.json: two M1 shapes touch in x (gap 0) with overlapping y-projections, and min_space is 2. What does match_space return?"
+        },
+        "opts": [
+          {
+            "zh": "一个值 0 的标记",
+            "en": "One marker with value 0"
+          },
+          {
+            "zh": "无标记：相接被允许",
+            "en": "No marker: touching is allowed"
+          },
+          {
+            "zh": "一个值 2 的标记",
+            "en": "One marker with value 2"
+          },
+          {
+            "zh": "无标记：没有 y 重叠",
+            "en": "No marker: no y-overlap"
+          }
+        ],
+        "ans": 0,
+        "exp": {
+          "zh": "horiz_gap 对 x 相接返回 0（不是 None）；标记测试是 gap < limit 且 0 < 2，所以相接违反：一个标记，值 0，限制 2（检查器：match/p1_touching、match/ex_touching_m1）。",
+          "en": "horiz_gap returns 0 for x-touching (not None); the marker test is gap < limit and 0 < 2, so touching VIOLATES: one marker, value 0, limit 2 (checker: match/p1_touching, match/ex_touching_m1)."
+        }
+      },
+      {
+        "q": {
+          "zh": "ex_ytouch.json：Q 的下边与 P 的上边相接（Q.y0 == P.y1）且 x 间距本会是 1；min_space 是 2。match_space 在 M1 上返回多少个标记？",
+          "en": "ex_ytouch.json: Q's bottom edge touches P's top edge (Q.y0 == P.y1) and the x-gap would be 1; min_space is 2. How many markers does match_space return on M1?"
+        },
+        "opts": [
+          {
+            "zh": "0",
+            "en": "0"
+          },
+          {
+            "zh": "1",
+            "en": "1"
+          },
+          {
+            "zh": "2",
+            "en": "2"
+          },
+          {
+            "zh": "3",
+            "en": "3"
+          }
+        ],
+        "ans": 0,
+        "exp": {
+          "zh": "y 重叠测试是严格的（a.y0 < b.y1 且 b.y0 < a.y1）；Q.y0 == P.y1 通不过它，所以图形不是邻居且不测量间距：0 个标记（检查器：match/p2_ytouch、match/ex_ytouch_m1）。",
+          "en": "The y-overlap test is strict (a.y0 < b.y1 and b.y0 < a.y1); Q.y0 == P.y1 fails it, so the shapes are not neighbors and no gap is measured: 0 markers (checker: match/p2_ytouch, match/ex_ytouch_m1)."
+        }
+      },
+      {
+        "q": {
+          "zh": "ex_equal_limit.json：间距恰好是 2且 min_space 是 2。match_space 在 M1 上返回多少个标记？",
+          "en": "ex_equal_limit.json: the gap is exactly 2 and min_space is 2. How many markers does match_space return on M1?"
+        },
+        "opts": [
+          {
+            "zh": "0",
+            "en": "0"
+          },
+          {
+            "zh": "1",
+            "en": "1"
+          },
+          {
+            "zh": "2",
+            "en": "2"
+          },
+          {
+            "zh": "3",
+            "en": "3"
+          }
+        ],
+        "ans": 0,
+        "exp": {
+          "zh": "只有当 gap < limit（严格）时才产生标记；间距 2 == 限制 2 通过，所以 0 个标记（检查器：match/p3_equal_limit、match/ex_equal_limit_m1）。",
+          "en": "A marker is produced only when gap < limit (strict); gap 2 == limit 2 passes, so 0 markers (checker: match/p3_equal_limit, match/ex_equal_limit_m1)."
+        }
+      },
+      {
+        "q": {
+          "zh": "你的代码按输入顺序 [R, L] 收到一个违规对（R 在 L 右边）。在标记中，shapes 列表是什么？",
+          "en": "Your code receives a violating pair in input order [R, L] (R is right of L). In the marker, what is the shapes list?"
+        },
+        "opts": [
+          {
+            "zh": "L 然后 R（按 x0 左边在前）",
+            "en": "L then R (left first by x0)"
+          },
+          {
+            "zh": "R 然后 L（输入顺序）",
+            "en": "R then L (input order)"
+          },
+          {
+            "zh": "R 然后 R",
+            "en": "R then R"
+          },
+          {
+            "zh": "无标记",
+            "en": "no marker"
+          }
+        ],
+        "ans": 0,
+        "exp": {
+          "zh": "标记图形无论输入顺序如何都按 x0 排序为 [左, 右]，所以标记读作 [L, R]（检查器：match/p4_reversed、match/canonical_m1_reversed）。",
+          "en": "Marker shapes are ordered [left, right] by x0 whatever the input order, so the marker reads [L, R] (checker: match/p4_reversed, match/canonical_m1_reversed)."
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,146 @@
+WEBVTT
+
+s01-1
+00:00:00.400 --> 00:00:05.200
+A chip layout: many rectangles on different layers.
+
+s01-2
+00:00:05.200 --> 00:00:09.556
+A checker asks: wide enough? far enough apart?
+
+s02-1
+00:00:11.050 --> 00:00:16.050
+Every shape belongs to a layer: M1, M2, VIA.
+
+s03-1
+00:00:17.710 --> 00:00:21.210
+But a checker does not look at a block;
+
+s03-2
+00:00:21.210 --> 00:00:25.710
+it looks at edges: which faces which, how far.
+
+s03-3
+00:00:25.710 --> 00:00:29.710
+So how many edges is one rectangle?
+
+s05-1
+00:00:40.900 --> 00:00:44.400
+Bottom and top: equal y, horizontal, H.
+
+s05-2
+00:00:44.400 --> 00:00:47.900
+Left and right: equal x, vertical, V.
+
+s06-1
+00:00:49.360 --> 00:00:52.560
+Every side becomes a record.
+
+s07-1
+00:00:53.600 --> 00:00:56.622
+One rectangle after another,
+
+s07-2
+00:00:56.622 --> 00:00:59.622
+four records each,
+
+s07-3
+00:00:59.622 --> 00:01:02.622
+and nothing merged.
+
+s08-1
+00:01:03.450 --> 00:01:07.450
+5 shapes, 20 records.
+
+s09-1
+00:01:08.500 --> 00:01:12.000
+Two squares side by side.
+
+s09-2
+00:01:12.000 --> 00:01:15.500
+Whose is the line between them?
+
+s09-3
+00:01:15.500 --> 00:01:19.000
+Both of theirs: 8 records.
+
+s10-1
+00:01:20.460 --> 00:01:23.960
+Same coordinates on M1 and M2,
+
+s10-2
+00:01:23.960 --> 00:01:27.460
+still two different things.
+
+s10-3
+00:01:27.460 --> 00:01:30.960
+Overlap is not connection.
+
+s10-4
+00:01:30.960 --> 00:01:34.460
+The layer is data. Keep it.
+
+s11-1
+00:01:37.490 --> 00:01:41.490
+A: area 32, perimeter 24.
+
+s12-1
+00:01:42.800 --> 00:01:45.800
+And an L shape?
+
+s12-2
+00:01:45.800 --> 00:01:49.300
+It has 6 edges.
+
+s12-3
+00:01:49.300 --> 00:01:53.300
+Four edges hold for rectangles only.
+
+s12-4
+00:01:53.300 --> 00:01:57.300
+This lesson accepts rectangles only.
+
+s13-1
+00:01:59.570 --> 00:02:03.070
+Move A a little:
+
+s13-2
+00:02:03.070 --> 00:02:06.570
+the endpoints change,
+
+s13-3
+00:02:06.570 --> 00:02:10.570
+lengths and perimeter do not.
+
+s14-1
+00:02:14.460 --> 00:02:17.960
+Next, these edges measure spacing.
+
+s14-2
+00:02:17.960 --> 00:02:21.460
+Which faces which, how far,
+
+s14-3
+00:02:21.460 --> 00:02:24.960
+depends on endpoints and owners.
+
+s14-4
+00:02:24.960 --> 00:02:28.493
+Counts mean something only if records are right.
+
+s14-5
+00:02:28.493 --> 00:02:31.993
+Don't just count 4 × n;
+
+s14-6
+00:02:31.993 --> 00:02:35.993
+compare record by record.
+
+s15-1
+00:02:50.900 --> 00:02:54.811
+Go to the lab and take your own rectangles apart.
+
+s15-2
+00:02:54.811 --> 00:03:00.611
+Music: We Never (Remix) · Hi Noise / Qiucheng
+

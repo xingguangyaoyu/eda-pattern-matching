@@ -1,0 +1,273 @@
+{
+  "id": "08-interaction",
+  "num": "07",
+  "mode": "native-video",
+  "kicker": {
+    "zh": "跨层检查 · 交互候选",
+    "en": "MULTI-LAYER · INTERACTION CANDIDATES"
+  },
+  "title": {
+    "zh": "多层交互：异层重叠对",
+    "en": "Multi-layer Interactions"
+  },
+  "goal": {
+    "zh": "不同层、两个轴都严格重叠，才是一对交互候选：同层不算、只在端点相切也不算。六章影片之后在工作台里跑两两扫描，再亲手拖扫描线。",
+    "en": "Different layers and strict overlap on both axes make an interaction candidate: same-layer pairs and edge-touching pairs do not count. After the six-chapter film, run the pairwise scan and drive the sweep line yourself."
+  },
+  "byline": {
+    "zh": "来稿：stephQ-lab · 英文界面，中英双语字幕",
+    "en": "By stephQ-lab · English interface, EN/ZH captions"
+  },
+  "chips": [
+    {
+      "k": {
+        "zh": "时长",
+        "en": "Runtime"
+      },
+      "v": {
+        "zh": "5:00 影片 · 6 章",
+        "en": "5:00 film · 6 chapters"
+      }
+    },
+    {
+      "k": {
+        "zh": "形式",
+        "en": "Format"
+      },
+      "v": {
+        "zh": "影片 + 工作台 + 扫描线",
+        "en": "Film + studio + sweep line"
+      }
+    },
+    {
+      "k": {
+        "zh": "语言",
+        "en": "Languages"
+      },
+      "v": {
+        "zh": "英文界面 · 中英字幕",
+        "en": "English UI · EN/ZH captions"
+      }
+    },
+    {
+      "k": {
+        "zh": "实践",
+        "en": "Practice"
+      },
+      "v": {
+        "zh": "两两扫描 · 检查器 · 10 题",
+        "en": "Pairwise scan · inspector · 10 quiz"
+      }
+    }
+  ],
+  "originUrl": "",
+  "repoUrl": "",
+  "author": "stephQ-lab",
+  "license": {
+    "zh": "版权归作者所有",
+    "en": "© the author"
+  },
+  "video": {
+    "poster": "lessons/08-interaction/poster.jpg",
+    "burnInSubtitles": false,
+    "sources": {
+      "default": "lessons/08-interaction/film.mp4"
+    },
+    "tracks": {
+      "zh": "lessons/08-interaction/captions-zh.vtt",
+      "en": "lessons/08-interaction/captions-en.vtt"
+    },
+    "chapters": [
+      {
+        "t": 0,
+        "title": "The question behind every via"
+      },
+      {
+        "t": 25.166,
+        "title": "Shapes, layers, rectangles"
+      },
+      {
+        "t": 64.336,
+        "title": "The rectangle overlap test"
+      },
+      {
+        "t": 130.494,
+        "title": "Same layer is excluded"
+      },
+      {
+        "t": 171.492,
+        "title": "Sweeping instead of guessing"
+      },
+      {
+        "t": 238.59,
+        "title": "Candidates, not verdicts"
+      }
+    ],
+    "notes": [
+      {
+        "zh": "异层 + 双轴严格重叠才算交互候选；同层、只在边或点相切都不算。",
+        "en": "Different layers plus strict overlap on both axes make an interaction candidate; same-layer and edge-touching pairs do not count."
+      },
+      {
+        "zh": "10 对图形里只有 4 对需要做重叠测试，最终只有 1 对命中。",
+        "en": "Of the 10 pairs only 4 need an overlap test, and exactly 1 pair hits."
+      },
+      {
+        "zh": "扫描线只在异层图形相遇时才做几何判断，同层直接跳过。",
+        "en": "The sweep line tests geometry only when shapes from different layers meet; same-layer pairs are skipped."
+      }
+    ]
+  },
+  "takeaways": [
+    {
+      "zh": "异层 + 两个轴都严格重叠，才是一对交互候选；同层不算，只在边上相切也不算。",
+      "en": "Different layers plus strict overlap on both axes make an interaction candidate; same-layer and edge-touching pairs do not count."
+    },
+    {
+      "zh": "10 对图形里只有 4 对需要真正做重叠测试，1 对命中。",
+      "en": "Of 10 pairs, only 4 need a real overlap test and exactly 1 hits."
+    },
+    {
+      "zh": "扫描线从左到右处理进入/离开事件，只在异层图形相遇时才做几何判断。",
+      "en": "The sweep line walks enter/leave events left to right and only tests geometry when another layer is active."
+    }
+  ],
+  "lab": {
+    "title": {
+      "zh": "异层重叠工作台",
+      "en": "Interaction studio"
+    },
+    "lead": {
+      "zh": "在工作台里跑两两扫描：切换图形、逐对检查是否满足“异层 + 双轴严格重叠”，再到扫描线里亲手推动事件。",
+      "en": "Run the pairwise scan: toggle shapes, inspect each pair for different layers plus strict overlap on both axes, then drive the sweep line yourself."
+    },
+    "src": {
+      "zh": "lessons/08-interaction/index.html?embed=1",
+      "en": "lessons/08-interaction/index.html?embed=1"
+    },
+    "embedCss": "lessons/08-interaction/lab-embed.css",
+    "minH": 900
+  },
+  "quiz": {
+    "title": {
+      "zh": "课后自测",
+      "en": "Check your understanding"
+    },
+    "lead": {
+      "zh": "10 道单选题，每答一题立即看到解释；可无限重试。",
+      "en": "Ten multiple-choice questions with instant explanations — retry as often as you like."
+    },
+    "items": [
+      {
+        "q": "What two conditions must hold for a pair of shapes to be a multi-layer interaction?",
+        "opts": [
+          "Different layers, and interior overlap with positive area",
+          "Different layers, and bounding boxes that touch at an edge",
+          "Same layer, and positive-area overlap",
+          "Any overlap at all, on any layer"
+        ],
+        "ans": 0,
+        "exp": "Both are required: layer(a) ≠ layer(b), and the interiors must overlap on x and y with strict inequalities so the intersection has positive area. Same-layer pairs are excluded, and touching gives zero area."
+      },
+      {
+        "q": "A = [2,10] × [2,6] on M1 and C = [4,14] × [8,12] on M2. What is the result?",
+        "opts": [
+          "No interaction — x overlaps on [4,10], but y does not",
+          "Interaction — x overlaps on [4,10] with width 6",
+          "No interaction — they are on the same layer",
+          "Interaction — the area is 6 × 4 = 24"
+        ],
+        "ans": 0,
+        "exp": "x test: max(2,4)=4 < min(10,14)=10, width 6 ✓. y test: max(2,8)=8 ≥ min(6,12)=6 ✗ — A ends at y = 6 and C starts at y = 8, a gap of 2. Both axes must pass."
+      },
+      {
+        "q": "D ends at y = 8 and C begins at y = 8. Why is C–D not an interaction?",
+        "opts": [
+          "The y overlap has height 0, and the test uses strict inequalities",
+          "Because C and D are on the same layer",
+          "Because their x-ranges overlap",
+          "Because the overlap width is negative"
+        ],
+        "ans": 0,
+        "exp": "max(8,2)=8 and min(12,8)=8, so the y test 8 < 8 fails: the shapes only touch along the boundary. The overlap height is zero and the boundary is not interior. Their x-ranges are disjoint too, so the pair fails twice."
+      },
+      {
+        "q": "Why is the pair A–B excluded before any coordinate is compared?",
+        "opts": [
+          "Both shapes are on M1; same-layer pairs are never interactions",
+          "Their x-ranges do not overlap",
+          "Shape B is too small to interact",
+          "The via V sits between them"
+        ],
+        "ans": 0,
+        "exp": "A and B both live on M1. The layer rule removes same-layer pairs first, even if their rectangles overlapped. Same-layer geometry belongs to spacing, width, merge or multi-patterning checks."
+      },
+      {
+        "q": "Among the five starter shapes, how many pairs are cross-layer candidates, and how many are interactions?",
+        "opts": [
+          "10 pairs → 7 cross-layer candidates → 1 interaction",
+          "10 pairs → 10 candidates → 1 interaction",
+          "5 pairs → 4 candidates → 1 interaction",
+          "10 pairs → 7 candidates → 2 interactions"
+        ],
+        "ans": 0,
+        "exp": "There are 5 × 4 / 2 = 10 unordered pairs. M1 holds A, B and D, giving 3 same-layer pairs (A–B, A–D, B–D) that are excluded, leaving 7 candidates. Only A–V passes both strict axis tests."
+      },
+      {
+        "q": "What is the overlap region and area of the interaction A–V?",
+        "opts": [
+          "[5,7] × [3,5], area 2 × 2 = 4",
+          "[2,10] × [2,6], area 8 × 4 = 32",
+          "[5,7] × [3,5], area 2 + 2 = 4",
+          "[4,10] × [3,5], area 6 × 2 = 12"
+        ],
+        "ans": 0,
+        "exp": "x: max(2,5)=5 to min(10,7)=7, width 2. y: max(2,3)=3 to min(6,5)=5, height 2. Area = 2 × 2 = 4. Because V lies inside A, the intersection is exactly V."
+      },
+      {
+        "q": "In the sweep over the starter, which pairs receive a geometric test?",
+        "opts": [
+          "A–C, A–V, C–V and B–C — four tests, one hit",
+          "All ten pairs — ten tests, one hit",
+          "Only A–V — one test, one hit",
+          "A–V and C–D — two tests, one hit"
+        ],
+        "ans": 0,
+        "exp": "C enters at 4 while A is active → A–C. V enters at 5 while A and C are active → A–V (hit) and C–V. B enters at 11 while C is active → B–C. Pairs such as B–V, C–D and D–V never become co-active, so they cost no tests."
+      },
+      {
+        "q": "When an enter event and a leave event share the same x coordinate, which is processed first and why?",
+        "opts": [
+          "The leave — so shapes that only touch at that boundary are never co-active",
+          "The enter — so the new shape is tested against everything",
+          "Either order; the result is identical",
+          "The event belonging to the larger shape"
+        ],
+        "ans": 0,
+        "exp": "If one shape ends at x = 10 and another starts at x = 10, they share only the boundary point. Processing the leave first removes the first shape before the second is added, so they are never tested together — and the strict x test would reject the touch anyway."
+      },
+      {
+        "q": "Which statement best describes the output of the interaction check?",
+        "opts": [
+          "A list of cross-layer candidate pairs that downstream checks will judge",
+          "A list of DRC violations that must be fixed",
+          "A list of same-layer spacing conflicts",
+          "A single boolean that says whether the layout is legal"
+        ],
+        "ans": 0,
+        "exp": "A and V are supposed to overlap — that is how a via connects to metal. The list is input for enclosure, layered boolean and multi-patterning; each consumer applies its own rules to decide legality."
+      },
+      {
+        "q": "For the A–V interaction, what are the enclosure margins of V inside A, and does M2 cover the via?",
+        "opts": [
+          "Left 3, right 3, bottom 1, top 1; M1 passes, but V has no M2 cover",
+          "Left 1, right 1, bottom 3, top 3; both layers pass",
+          "Left 3, right 3, bottom 1, top 1; both layers pass",
+          "Left 2, right 2, bottom 2, top 2; M2 covers V"
+        ],
+        "ans": 0,
+        "exp": "V = [5,7] × [3,5] inside A = [2,10] × [2,6]: left 5−2=3, right 10−7=3, bottom 3−2=1, top 6−5=1. All are ≥ 1, so M1 enclosure passes. The only M2 shape C = [4,14] × [8,12] has no y overlap with V, so the via has no M2 cover."
+      }
+    ]
+  }
+}

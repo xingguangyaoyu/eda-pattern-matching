@@ -1,0 +1,109 @@
+{
+ "output": "site/media/advanced.zh.mp4",
+ "lang": "zh",
+ "start": 0,
+ "end": 155.967,
+ "fps": 30,
+ "frames": 4679,
+ "width": 1920,
+ "height": 1080,
+ "crf": 20,
+ "codec": "h264",
+ "pixFmt": "yuv420p",
+ "durationProbe": 155.967,
+ "film": "advanced",
+ "clockId": "advanced.zh",
+ "clockKind": "reading",
+ "clockDuration": 155.967,
+ "clockSha256": "a2a8227da1ac3e877df1b315aff2a5db977032d2af9e16a28cc4df4ca1d0caf3",
+ "audio": {
+  "film": "advanced",
+  "lang": "zh",
+  "duration": 155.967,
+  "audio": "score",
+  "wavSha256": "5b8fb1273e4e6a8678d8669984ccde9db4384aaa0fcdb00b9c508fc0dc6c25ed"
+ },
+ "timeOfFrame": "start + frameIndex / fps",
+ "cueFrames": [
+  {
+   "id": "a01",
+   "firstFrame": 0,
+   "lastFrame": 375
+  },
+  {
+   "id": "a02",
+   "firstFrame": 376,
+   "lastFrame": 1008
+  },
+  {
+   "id": "a03",
+   "firstFrame": 1009,
+   "lastFrame": 1599
+  },
+  {
+   "id": "a04",
+   "firstFrame": 1600,
+   "lastFrame": 2235
+  },
+  {
+   "id": "a05",
+   "firstFrame": 2236,
+   "lastFrame": 2852
+  },
+  {
+   "id": "a06",
+   "firstFrame": 2853,
+   "lastFrame": 3197
+  },
+  {
+   "id": "a07",
+   "firstFrame": 3198,
+   "lastFrame": 3749
+  },
+  {
+   "id": "a08",
+   "firstFrame": 3750,
+   "lastFrame": 4085
+  },
+  {
+   "id": "a09",
+   "firstFrame": 4086,
+   "lastFrame": 4678
+  }
+ ],
+ "sources": {
+  "site/css/film.css": "c28269956391089bd8d9f5013b430857006d5c9b58b1daeb7c2893dabe364d97",
+  "site/css/fonts.css": "4f54c21456413d07b1e91ab4218985dc58c6b8c838ea3003bbbbc77c444344a3",
+  "site/data/films/advanced.clock.zh.json": "a2a8227da1ac3e877df1b315aff2a5db977032d2af9e16a28cc4df4ca1d0caf3",
+  "site/data/films/advanced.json": "ab5c4492a9c05d58d37ddef9c19d47650f6a41ac7cdc62732ee6a1a1b7506976",
+  "site/data/fixtures.json": "9c31e40d4a79a31f4aff75aabdeab718c4808e8b5c73db0ffd981e8b180df5ba",
+  "site/fonts/JetBrainsMono-Bold.woff2": "d656a660194907983572f30209cb69376bfd91b323c22259d60e3dd2d8d85d85",
+  "site/fonts/JetBrainsMono-Regular.woff2": "aec63769cac0b5edfd0eb1ed4a6c520e046c5695e65fa9fc422f1e1f380fa9f7",
+  "site/fonts/Newsreader-Italic.woff2": "67a84221c778de1498d6f3a6b0571980eb4dc29ba2d2a4d9081d407d2dc52b54",
+  "site/fonts/Newsreader-Medium.woff2": "cb3e9eb516fb93bb07a3ba8a27dc5c179183f56b09db8fd23c994c37096e4fea",
+  "site/fonts/Newsreader-Regular.woff2": "f98f7cfa2d428a88201d6bbee007a68c2ee42e982bf89c3ede8533c6789a862c",
+  "site/fonts/NotoSans-Italic.woff2": "07c0559253665b4c5baedc1bac0d57c11461f1506a8ac2fe2811eee11c1752e7",
+  "site/fonts/NotoSans-Regular.woff2": "ddcce4657cd8c1ea05e464a1f432f9be3865c431e1a500387e3edcb89093d16f",
+  "site/fonts/NotoSans-SemiBold.woff2": "62ed252a6b2d1711da2bbc3027f9050575ee1470703db20ad2e64db29ff26dc1",
+  "site/fonts/NotoSansSC-Bold.woff2": "37b17c8de27b2eccad024b463da68645ce5e4164d61823b6c4a6e51725797b37",
+  "site/fonts/NotoSansSC-Regular.woff2": "53cb6dc8cda8a1229f429bbaef505197a4402c2239e21593ccbc9fb6c15208f8",
+  "site/fonts/NotoSerifSC-Regular.woff2": "c0a2d89e0decb61a3206b02d2fbfd93429f503ec05c66d2bd4791f84d0bc8967",
+  "site/fonts/NotoSerifSC-SemiBold.woff2": "979209a5cd2eabb95d93fbece4a797daf40427e265fead88df61f742504fa34d",
+  "site/js/board.js": "e797837a492179c9bfb49a78e5f518e65f8df9e882cf48b3f82a064eda35e652",
+  "site/js/domain.js": "55fcc8a0a5d11b0c85a0e2a75844f058c0fdf4f027751335ad83759a365e3fca",
+  "site/js/scene.js": "513053d8606c12efdd3fa69c3d07c15e4e63b00d879682b4c921acf0d62100a1",
+  "site/js/timeline.js": "b9920749260569af8dd0073666e8803d8a21cb2c67538b0be5b8042529b02e0c",
+  "site/render.html": "f657ee3e4bd80c1eccf4352bba85aa270a8380d425a50b5a776ffbb1c0d8cd4b"
+ },
+ "environment": {
+  "node": "v22.23.5",
+  "playwright": "1.63.0",
+  "chromium": "158.0.8127.88",
+  "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+  "platform": "linux-x64"
+ },
+ "mp4Sha256": "24ef73775695bca76bc99a83d063e81f281fd4f8b4fc28acc6b7a310e768fa40",
+ "bytes": 11457430,
+ "wallSeconds": 158,
+ "pageErrors": []
+}

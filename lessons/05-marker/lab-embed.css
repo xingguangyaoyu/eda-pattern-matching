@@ -1,0 +1,94 @@
+/* v8 scoped lab CSS — lab for lessons/05-marker/detail.html?lang=zh|en
+ * Keeps only the "inspect this run" record table; film/quiz/reading belong to other zones. */
+
+html.ctc-embed[data-ctc-lesson="05-marker"] {
+  color-scheme: light;
+  --ink: #112320;
+  --muted: #5c706a;
+  --border: #d7e0d6;
+  --accent: #2d685f;
+  --pale: #e6efe7;
+  background: transparent !important;
+}
+html.ctc-embed[data-ctc-lesson="05-marker"],
+html.ctc-embed[data-ctc-lesson="05-marker"] body {
+  background: transparent !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+html.ctc-embed[data-ctc-lesson="05-marker"] body { color: #112320; }
+
+html.ctc-embed[data-ctc-lesson="05-marker"] header,
+html.ctc-embed[data-ctc-lesson="05-marker"] footer,
+html.ctc-embed[data-ctc-lesson="05-marker"] #film,
+html.ctc-embed[data-ctc-lesson="05-marker"] #quiz,
+html.ctc-embed[data-ctc-lesson="05-marker"] #read,
+html.ctc-embed[data-ctc-lesson="05-marker"] #player { display: none !important; }
+
+html.ctc-embed[data-ctc-lesson="05-marker"] main.wrap {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+html.ctc-embed[data-ctc-lesson="05-marker"] #lab.block {
+  margin: 0 !important;
+  border-top: 0 !important;
+  padding: 0 !important;
+}
+html.ctc-embed[data-ctc-lesson="05-marker"] #lab > .flex:first-child { margin-bottom: 10px; }
+html.ctc-embed[data-ctc-lesson="05-marker"] #labTitle {
+  font-size: 18px;
+  line-height: 1.35;
+  letter-spacing: -0.2px;
+  color: #112320;
+}
+html.ctc-embed[data-ctc-lesson="05-marker"] #lab .python { display: none !important; }
+html.ctc-embed[data-ctc-lesson="05-marker"] #note {
+  display: none !important;
+}
+html.ctc-embed[data-ctc-lesson="05-marker"] #lab .scroll {
+  overflow-x: auto;
+  border: 1px solid #d7e0d6;
+  border-radius: 10px;
+  background: #ffffff;
+}
+html.ctc-embed[data-ctc-lesson="05-marker"] #lab table {
+  min-width: 560px;
+  font-size: 13.5px;
+  border-collapse: collapse;
+}
+html.ctc-embed[data-ctc-lesson="05-marker"] #lab th {
+  text-align: left;
+  font: 600 11px/1.4 ui-monospace, Consolas, monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #5c706a;
+  padding: 9px 12px;
+  border-bottom: 1px solid #d7e0d6;
+  background: #f6f8f4;
+}
+html.ctc-embed[data-ctc-lesson="05-marker"] #lab td {
+  padding: 8px 12px;
+  border-bottom: 1px solid #e6eae2;
+  color: #112320;
+  text-align: left;
+}
+html.ctc-embed[data-ctc-lesson="05-marker"] #lab tr:last-child td { border-bottom: 0; }
+html.ctc-embed[data-ctc-lesson="05-marker"] #lab tbody tr { cursor: pointer; }
+html.ctc-embed[data-ctc-lesson="05-marker"] #lab tbody tr:hover td { background: #f2f6f1; }
+html.ctc-embed[data-ctc-lesson="05-marker"] #lab tbody tr[aria-current="true"] td,
+html.ctc-embed[data-ctc-lesson="05-marker"] #lab tbody tr.on td { background: #e3efe8; }
+html.ctc-embed[data-ctc-lesson="05-marker"] #lab .link {
+  border: 1px solid #d7e0d6;
+  background: #ffffff;
+  color: #1e4d46;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+html.ctc-embed[data-ctc-lesson="05-marker"] #lab .link:hover { border-color: #2d685f; color: #1e4d46; }
+html.ctc-embed[data-ctc-lesson="05-marker"] #lab > .flex:last-child { margin-top: 12px; gap: 10px; }
+
+html.ctc-embed[data-ctc-lesson="05-marker"] #lab #resume { display: none !important; }

@@ -1,0 +1,266 @@
+{
+  "id": "06-forensic",
+  "num": "05",
+  "mode": "stage-embed",
+  "kicker": {
+    "zh": "规则复核 · 双层与通孔",
+    "en": "REPORT REVIEW · TWO LAYERS AND A VIA"
+  },
+  "title": {
+    "zh": "芯片缺陷侦探：可复核的清单",
+    "en": "Silicon Studio: A Reproducible Report"
+  },
+  "goal": {
+    "zh": "用放大镜量线宽与间距，把读数变成违规标记；再到两层金属与一个通孔：即使总数对了，也要揪出错误读数、漏报与重复项。",
+    "en": "Measure widths and gaps under the magnifier and turn readings into markers; then audit two metal layers and a via — even when the total is right, find wrong readings, misses and duplicates."
+  },
+  "byline": {
+    "zh": "来稿：GateUltra · 中 / 英旁白，字幕 8 语",
+    "en": "By GateUltra · Chinese / English narration, captions in 8 languages"
+  },
+  "chips": [
+    {
+      "k": {
+        "zh": "时长",
+        "en": "Runtime"
+      },
+      "v": {
+        "zh": "4:33（中）· 4:03（英）",
+        "en": "4:33 (ZH) · 4:03 (EN)"
+      }
+    },
+    {
+      "k": {
+        "zh": "形式",
+        "en": "Format"
+      },
+      "v": {
+        "zh": "5 音轨正片 + 三关挑战",
+        "en": "5-track film + 3 challenges"
+      }
+    },
+    {
+      "k": {
+        "zh": "语言",
+        "en": "Languages"
+      },
+      "v": {
+        "zh": "中 / 英 · 字幕 8 语",
+        "en": "ZH / EN · 8 caption languages"
+      }
+    },
+    {
+      "k": {
+        "zh": "前置",
+        "en": "Prerequisite"
+      },
+      "v": {
+        "zh": "间距 · 宽度 · 标记",
+        "en": "Space · width · markers"
+      }
+    }
+  ],
+  "originUrl": "https://gateultra.github.io/pattern-matching-lesson6/",
+  "repoUrl": "https://github.com/GateUltra/pattern-matching-lesson6",
+  "author": "GateUltra",
+  "license": {
+    "zh": "改编自 EDA Learning · CC BY 4.0",
+    "en": "Adapted from EDA Learning · CC BY 4.0"
+  },
+  "stageEmbed": {
+    "src": {
+      "zh": "lessons/06-forensic/index.html?lang=zh",
+      "en": "lessons/06-forensic/index.html?lang=en"
+    },
+    "embedCss": "lessons/06-forensic/stage-embed.css",
+    "langMode": "reload",
+    "minH": 560
+  },
+  "takeaways": [
+    {
+      "zh": "读数要能被复核：每条标记都必须能追溯到原图与测量步骤。",
+      "en": "Readings must be reproducible: every marker traces back to the drawing and the measuring step."
+    },
+    {
+      "zh": "总数正确不代表清单正确：还要找出错误读数、漏报与重复项。",
+      "en": "A correct total does not make a correct list: look for wrong readings, misses and duplicates."
+    },
+    {
+      "zh": "放大视图与复核列表一一对应，才能发现重复与遗漏。",
+      "en": "Only when the zoomed view and the audit list correspond can duplicates and misses be caught."
+    }
+  ],
+  "lab": {
+    "title": {
+      "zh": "标记复核工坊",
+      "en": "Marker audit lab"
+    },
+    "lead": {
+      "zh": "进入三关挑战：换一块芯片，先量线宽与间距，再复核两层金属与通孔的记录，找出重复、误报与漏报。",
+      "en": "Enter the three-case challenge: measure widths and gaps, then audit the records of two metal layers and a via to catch duplicates, false alarms and misses."
+    },
+    "src": {
+      "zh": "lessons/06-forensic/index.html?view=challenge&lang=zh",
+      "en": "lessons/06-forensic/index.html?view=challenge&lang=en"
+    },
+    "embedCss": "lessons/06-forensic/lab-embed.css",
+    "minH": 640
+  },
+  "quiz": {
+    "title": {
+      "zh": "课后自测",
+      "en": "Check your understanding"
+    },
+    "lead": {
+      "zh": "5 道补充自测题，按本课讲过的规则与复核流程作答；提交后逐题查看解析。",
+      "en": "Five added self-check questions based on this lesson's rules and review workflow — submit to see explanations."
+    },
+    "items": [
+      {
+        "q": {
+          "zh": "M1 层的最小线宽为 3。图形 D 的尺寸为 1 × 6，它在 M1 上的宽度标记 value 是多少？",
+          "en": "The M1 minimum width is 3. Shape D is 1 × 6. What value is recorded in its width marker on M1?"
+        },
+        "opts": [
+          {
+            "zh": "3",
+            "en": "3"
+          },
+          {
+            "zh": "6",
+            "en": "6"
+          },
+          {
+            "zh": "1",
+            "en": "1"
+          },
+          {
+            "zh": "18",
+            "en": "18"
+          }
+        ],
+        "ans": 2,
+        "exp": {
+          "zh": "宽度取两条边中较短的一条 min(1, 6) = 1；它严格小于下限 3，所以标记的 value 记为 1。",
+          "en": "Width is the shorter side, min(1, 6) = 1. It is strictly below the limit 3, so the marker records value 1."
+        }
+      },
+      {
+        "q": {
+          "zh": "M1 上 A 的右边界在 x = 10，B 的左边界在 x = 11，M1 的最小间距为 2。A–B 这一对的间距与结论是？",
+          "en": "On M1, A's right edge is x = 10 and B's left edge is x = 11; the minimum space is 2. What is the gap between A and B, and the verdict?"
+        },
+        "opts": [
+          {
+            "zh": "1，违规",
+            "en": "1, violation"
+          },
+          {
+            "zh": "2，合规",
+            "en": "2, passes"
+          },
+          {
+            "zh": "1，合规",
+            "en": "1, passes"
+          },
+          {
+            "zh": "3，违规",
+            "en": "3, violation"
+          }
+        ],
+        "ans": 0,
+        "exp": {
+          "zh": "间距 = 11 − 10 = 1，严格小于 2，因此记为一条 A–B 间距标记。",
+          "en": "The gap is 11 − 10 = 1, strictly below 2, so one A–B space marker is recorded."
+        }
+      },
+      {
+        "q": {
+          "zh": "一条记录的实测值正好等于规则下限（例如实测 3、下限 3），应该怎么处理？",
+          "en": "A record's measured value equals the limit exactly (for example 3 against a limit of 3). How should it be treated?"
+        },
+        "opts": [
+          {
+            "zh": "合格，不记为违规",
+            "en": "It passes — no violation"
+          },
+          {
+            "zh": "记为违规",
+            "en": "Record it as a violation"
+          },
+          {
+            "zh": "看标记总数决定",
+            "en": "Depends on the total marker count"
+          },
+          {
+            "zh": "先把下限调大再判断",
+            "en": "Raise the limit first"
+          }
+        ],
+        "ans": 0,
+        "exp": {
+          "zh": "规则是“严格小于下限”才算违规；等于下限是合法的，不应写进标记清单。",
+          "en": "Only a value strictly below the limit fails; equal to the limit is legal and must not be recorded."
+        }
+      },
+      {
+        "q": {
+          "zh": "复核时“标记总数正确”的清单，仍可能同时藏着哪两类错误？",
+          "en": "A list with the right total marker count can still hide which two kinds of mistakes at once?"
+        },
+        "opts": [
+          {
+            "zh": "只有重复项",
+            "en": "Duplicates only"
+          },
+          {
+            "zh": "误报和漏报",
+            "en": "False alarms and misses"
+          },
+          {
+            "zh": "只有漏报",
+            "en": "Misses only"
+          },
+          {
+            "zh": "只有格式错误",
+            "en": "Formatting errors only"
+          }
+        ],
+        "ans": 1,
+        "exp": {
+          "zh": "总数正确不代表清单正确：可能多记了不该有的（误报），同时漏掉了该有的（漏报），必须逐条与几何比对。",
+          "en": "A correct total does not make the list correct: it can contain false alarms and miss real markers at the same time, so every record must be checked against the geometry."
+        }
+      },
+      {
+        "q": {
+          "zh": "复核时发现两条记录指向同一根金属条（重复项），应该怎么做？",
+          "en": "During the audit you find two records pointing at the same metal strip (a duplicate). What should you do?"
+        },
+        "opts": [
+          {
+            "zh": "两条都保留",
+            "en": "Keep both"
+          },
+          {
+            "zh": "删除清单中多余的一条",
+            "en": "Remove the extra record from the list"
+          },
+          {
+            "zh": "合并成一条新记录",
+            "en": "Merge them into a new record"
+          },
+          {
+            "zh": "推倒整个清单重来",
+            "en": "Restart the whole list"
+          }
+        ],
+        "ans": 1,
+        "exp": {
+          "zh": "同一根金属条只应有一条记录；在清单里点掉多余的那条，再重新复核即可。",
+          "en": "One strip should appear only once; remove the extra entry in the log and verify again."
+        }
+      }
+    ]
+  }
+}

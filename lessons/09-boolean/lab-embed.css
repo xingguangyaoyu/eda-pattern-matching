@@ -1,0 +1,147 @@
+/* v8 scoped lab CSS — lab for lessons/09-boolean/index.html?lang=zh|en
+ * Keeps only the 28nm DRC challenge lab; its pastel palette is re-mapped to the shared tokens.
+ * The shell's quiz renderer replaces #concept-quiz, so that section is hidden here. */
+
+html.ctc-embed[data-ctc-lesson="09-boolean"] {
+  color-scheme: light;
+  --bg: #fcfcf8;
+  --card: #ffffff;
+  --ink: #112320;
+  --soft: #5c706a;
+  --line: #d7e0d6;
+  --pink: #a63a2c;
+  --blue: #2d685f;
+  --green: #1e6b4a;
+  --amber: #b45309;
+  --purple: #4a5a7a;
+  --navy: #112320;
+  --shadow: none;
+  --r: 14px;
+  background: transparent !important;
+}
+html.ctc-embed[data-ctc-lesson="09-boolean"],
+html.ctc-embed[data-ctc-lesson="09-boolean"] body {
+  background: transparent !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+html.ctc-embed[data-ctc-lesson="09-boolean"] body { color: #112320; min-height: 0 !important; }
+
+html.ctc-embed[data-ctc-lesson="09-boolean"] .site-header,
+html.ctc-embed[data-ctc-lesson="09-boolean"] .hero,
+html.ctc-embed[data-ctc-lesson="09-boolean"] #video-lesson,
+html.ctc-embed[data-ctc-lesson="09-boolean"] #primer,
+html.ctc-embed[data-ctc-lesson="09-boolean"] #sweep-lab,
+html.ctc-embed[data-ctc-lesson="09-boolean"] #python-lab,
+html.ctc-embed[data-ctc-lesson="09-boolean"] #concept-quiz,
+html.ctc-embed[data-ctc-lesson="09-boolean"] #reference,
+html.ctc-embed[data-ctc-lesson="09-boolean"] footer.lesson-pager { display: none !important; }
+
+html.ctc-embed[data-ctc-lesson="09-boolean"] main {
+  max-width: none !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: block !important;
+}
+html.ctc-embed[data-ctc-lesson="09-boolean"] #challenge-lab {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html.ctc-embed[data-ctc-lesson="09-boolean"] #challenge-lab > .eyebrow,
+html.ctc-embed[data-ctc-lesson="09-boolean"] #challenge-lab > h2,
+html.ctc-embed[data-ctc-lesson="09-boolean"] #challenge-lab > p { display: none !important; }
+html.ctc-embed[data-ctc-lesson="09-boolean"] #challenge-lab > .eyebrow {
+  color: #2d685f;
+  background: #e6efe7;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 0.7rem;
+}
+html.ctc-embed[data-ctc-lesson="09-boolean"] #challenge-lab h2 { color: #112320; }
+html.ctc-embed[data-ctc-lesson="09-boolean"] #challenge-lab > p { color: #5c706a !important; }
+
+html.ctc-embed[data-ctc-lesson="09-boolean"] #challenge-lab .challenge-bar,
+html.ctc-embed[data-ctc-lesson="09-boolean"] #challenge-lab .control-bar {
+  background: #f6f8f4;
+  border: 1px solid #d7e0d6;
+  border-radius: 12px;
+}
+html.ctc-embed[data-ctc-lesson="09-boolean"] #challenge-lab .goal-card {
+  background: #fffaf0;
+  border-left: 4px solid #b45309;
+  border-radius: 0 12px 12px 0;
+}
+html.ctc-embed[data-ctc-lesson="09-boolean"] #challenge-lab .btn {
+  border-width: 1px;
+  border-radius: 10px;
+  font-weight: 700;
+}
+html.ctc-embed[data-ctc-lesson="09-boolean"] #challenge-lab .btn-primary {
+  background: #2d685f;
+  border-color: #2d685f;
+  color: #ffffff;
+}
+html.ctc-embed[data-ctc-lesson="09-boolean"] #challenge-lab .btn-green {
+  background: #e8f4ed;
+  border-color: #9ccdb4;
+  color: #1e6b4a;
+}
+html.ctc-embed[data-ctc-lesson="09-boolean"] #challenge-lab .btn-amber {
+  background: #fffaf0;
+  border-color: #e3c58f;
+  color: #7a4a08;
+}
+html.ctc-embed[data-ctc-lesson="09-boolean"] #challenge-lab .btn-pink {
+  background: #fbece8;
+  border-color: #e3b3a9;
+  color: #a63a2c;
+}
+html.ctc-embed[data-ctc-lesson="09-boolean"] #challenge-lab .status-pill {
+  background: #fbece8;
+  color: #a63a2c;
+  border-color: #e3b3a9;
+}
+html.ctc-embed[data-ctc-lesson="09-boolean"] #challenge-lab .status-pill.pass {
+  background: #e8f4ed;
+  color: #1e6b4a;
+  border-color: #9ccdb4;
+}
+html.ctc-embed[data-ctc-lesson="09-boolean"] #challenge-lab .ch-select,
+html.ctc-embed[data-ctc-lesson="09-boolean"] #challenge-lab .num-input {
+  background: #ffffff;
+  border-color: #d7e0d6;
+  color: #112320;
+}
+html.ctc-embed[data-ctc-lesson="09-boolean"] #challenge-lab .nm-slider { accent-color: #2d685f; }
+html.ctc-embed[data-ctc-lesson="09-boolean"] #challenge-lab .sweep-split { gap: 14px; }
+html.ctc-embed[data-ctc-lesson="09-boolean"] #challenge-lab .svg-box {
+  background: #ffffff;
+  border: 1px solid #d7e0d6;
+  border-radius: 12px;
+}
+html.ctc-embed[data-ctc-lesson="09-boolean"] #challenge-lab .event-panel {
+  background: #f6f8f4;
+  border: 1px solid #d7e0d6;
+  border-radius: 12px;
+}
+html.ctc-embed[data-ctc-lesson="09-boolean"] #challenge-lab .metric-box {
+  background: #ffffff;
+  border: 1px solid #d7e0d6;
+  border-radius: 10px;
+}
+html.ctc-embed[data-ctc-lesson="09-boolean"] #challenge-lab .hint-box {
+  background: #fffaf0;
+  border-color: #e3c58f;
+  border-radius: 10px;
+  color: #364d47;
+}
+html.ctc-embed[data-ctc-lesson="09-boolean"] #challenge-lab .legend-row {
+  background: #ffffff;
+  border-top-color: #e6eae2;
+  color: #5c706a;
+}

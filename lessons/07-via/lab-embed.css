@@ -1,0 +1,109 @@
+/* v8 scoped lab CSS — lab for lessons/07-via/index.html?zh|en#lab
+ * The page is authored dark; inside the shell lab card it is re-mapped to the light paper tokens.
+ * The #grid canvas viewport keeps its own dark plotting surface (an allowed canvas stage). */
+
+html.ctc-embed[data-ctc-lesson="07-via"] {
+  color-scheme: light;
+  --c: #2d685f;
+  --m: #5c706a;
+  --l: #d7e0d6;
+  --g: #1e6b4a;
+  --o: #b45309;
+  --bg: #fcfcf8;
+  background: transparent !important;
+}
+html.ctc-embed[data-ctc-lesson="07-via"],
+html.ctc-embed[data-ctc-lesson="07-via"] body {
+  background: transparent !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: #112320;
+}
+html.ctc-embed[data-ctc-lesson="07-via"] body { min-height: 0 !important; }
+
+html.ctc-embed[data-ctc-lesson="07-via"] header,
+html.ctc-embed[data-ctc-lesson="07-via"] footer,
+html.ctc-embed[data-ctc-lesson="07-via"] #home,
+html.ctc-embed[data-ctc-lesson="07-via"] #film,
+html.ctc-embed[data-ctc-lesson="07-via"] #python,
+html.ctc-embed[data-ctc-lesson="07-via"] #quiz,
+html.ctc-embed[data-ctc-lesson="07-via"] #resources { display: none !important; }
+
+html.ctc-embed[data-ctc-lesson="07-via"] main.wrap {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+}
+html.ctc-embed[data-ctc-lesson="07-via"] section {
+  padding: 0 !important;
+  margin: 0 !important;
+  min-height: 0 !important;
+}
+html.ctc-embed[data-ctc-lesson="07-via"] #lab { min-height: 0 !important; }
+
+html.ctc-embed[data-ctc-lesson="07-via"] #lab > .row { margin-bottom: 10px; }
+html.ctc-embed[data-ctc-lesson="07-via"] #lab > .row:first-child > div:first-child { display: none !important; }
+html.ctc-embed[data-ctc-lesson="07-via"] #labtop { color: #2d685f; }
+html.ctc-embed[data-ctc-lesson="07-via"] #labtitle { color: #112320; }
+html.ctc-embed[data-ctc-lesson="07-via"] #lab h2 { color: #112320; }
+html.ctc-embed[data-ctc-lesson="07-via"] #lab h3 { color: #112320; }
+html.ctc-embed[data-ctc-lesson="07-via"] #lab small,
+html.ctc-embed[data-ctc-lesson="07-via"] #lab .mono { color: #5c706a; }
+html.ctc-embed[data-ctc-lesson="07-via"] #lab p,
+html.ctc-embed[data-ctc-lesson="07-via"] #lab li { color: #364d47; }
+
+html.ctc-embed[data-ctc-lesson="07-via"] #lab article,
+html.ctc-embed[data-ctc-lesson="07-via"] #lab aside {
+  background: #ffffff !important;
+  border: 1px solid #d7e0d6 !important;
+  color: #112320;
+  border-radius: 14px;
+}
+html.ctc-embed[data-ctc-lesson="07-via"] #lab button,
+html.ctc-embed[data-ctc-lesson="07-via"] #lab select,
+html.ctc-embed[data-ctc-lesson="07-via"] #lab .btn {
+  background: #ffffff;
+  border: 1px solid #d7e0d6;
+  color: #112320;
+}
+html.ctc-embed[data-ctc-lesson="07-via"] #lab button:hover,
+html.ctc-embed[data-ctc-lesson="07-via"] #lab select:hover,
+html.ctc-embed[data-ctc-lesson="07-via"] #lab .btn:hover {
+  background: #f0f4ef;
+  border-color: #9fb5ac;
+  color: #112320;
+}
+html.ctc-embed[data-ctc-lesson="07-via"] #lab .primary,
+html.ctc-embed[data-ctc-lesson="07-via"] #lab .primary:hover {
+  background: #2d685f;
+  border-color: #2d685f;
+  color: #ffffff;
+}
+html.ctc-embed[data-ctc-lesson="07-via"] #lab input,
+html.ctc-embed[data-ctc-lesson="07-via"] #lab select {
+  background: #ffffff;
+  color: #112320;
+  border: 1px solid #d7e0d6;
+}
+html.ctc-embed[data-ctc-lesson="07-via"] #lab input { accent-color: #2d685f; }
+html.ctc-embed[data-ctc-lesson="07-via"] #lab label { color: #5c706a; }
+html.ctc-embed[data-ctc-lesson="07-via"] #lab .actions button.sel { background: #e6efe7; border-color: #9fb5ac; color: #1e4d46; }
+
+/* keep the plot canvas dark; it is the canvas viewport, not page chrome */
+html.ctc-embed[data-ctc-lesson="07-via"] #lab #grid {
+  background: radial-gradient(ellipse at center, #132e41, #091522);
+  border-radius: 12px;
+  margin: 12px 0;
+}
+html.ctc-embed[data-ctc-lesson="07-via"] #lab .metrics div {
+  background: #f6f8f4;
+  border-color: #d7e0d6;
+  color: #5c706a;
+}
+html.ctc-embed[data-ctc-lesson="07-via"] #lab .metrics b { color: #112320; }
+html.ctc-embed[data-ctc-lesson="07-via"] #lab .good { color: #1e6b4a !important; }
+html.ctc-embed[data-ctc-lesson="07-via"] #lab .bad { color: #a63a2c !important; }
+html.ctc-embed[data-ctc-lesson="07-via"] #lab table th { color: #5c706a; }
+html.ctc-embed[data-ctc-lesson="07-via"] #lab table td,
+html.ctc-embed[data-ctc-lesson="07-via"] #lab table th { border-bottom-color: #e6eae2; }
+html.ctc-embed[data-ctc-lesson="07-via"] #lab .bench { gap: 16px; margin: 16px 0; }

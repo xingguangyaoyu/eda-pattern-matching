@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN" class="pattern">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>模式匹配 · Layout Lab</title>
+<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="assets/style.css?v=2">
+<script type="module" src="assets/short.mjs?v=8"></script>
+<style>
+#controls #message{color:#cfe5f4;margin:0}
+#canvas [data-piece]{cursor:grab;pointer-events:all}
+#canvas text{pointer-events:none}
+#canvas{touch-action:none}
+#again{color:#91efd7}
+#chapters button{padding-block:14px}
+#numbers strong{font-size:18px}
+#chapters button svg{width:42px;height:32px;flex:none}
+#articles button{margin-top:10px;color:var(--accent);font-weight:bold}
+#controls{justify-content:flex-start}
+#method strong{font-size:15px}
+@media(max-width:660px){#chapters button svg{width:30px}#chapters button{gap:4px;font-size:13px}#controls{gap:8px}#advanced{font-size:13px}#work{margin-top:8px}}
+.courseLinks{display:flex;gap:12px 20px;align-items:center;flex-wrap:wrap;font-size:15px;margin:0 0 16px}
+.courseLinks a,#defaultRun{font-weight:570;color:var(--accent)}
+#defaultRun{color:#91efd7}#baseMode{padding:7px 14px;border-radius:8px;color:white;background:var(--accent)}
+#guidance{color:var(--muted);font-size:14px}
+.extra{margin:20px 0;background:#fff;padding:14px 18px;border:1px solid var(--border);border-radius:10px}
+.intro{margin:20px 0 14px}
+h1{font-size:clamp(27px,3.3vw,44px)}
+#numbers strong{font-size:16px}
+#player aside{gap:12px}
+#subtitles{min-height:90px}
+@media(max-width:660px){.courseLinks{gap:8px 12px;font-size:13px}#numbers strong{font-size:14px}#chapters button{font-size:14px}}
+#canvas [data-resize]{cursor:ew-resize;pointer-events:all}
+#canvas [data-height]{cursor:ns-resize;pointer-events:all}
+#liveRows{margin-top:10px;max-height:116px;overflow:auto;font-size:14px;line-height:1.8;font-variant-numeric:tabular-nums}
+#liveRows div{color:#ab332b}#liveRows .gone,#liveRows .ok{color:var(--accent)}
+#liveRows .new{font-weight:700;animation:arrive .24s ease-out}
+@keyframes arrive{from{transform:translateX(6px);opacity:.2}}
+#controls button{color:#91efd7}
+#challengeLink{border:1px solid currentColor;padding:6px 12px;border-radius:8px}
+#steps span{white-space:normal}#chapters button{padding:10px}
+#results{min-height:120px}#tip{max-width:35em}
+#practice{font-size:15px}
+#practice button{font-weight:600;color:var(--accent);margin-right:12px}
+#practice p{margin:10px 0}
+#message:empty{display:none}
+#canvas{font-family:system-ui,sans-serif}
+#theater{align-self:start}
+#player{background:#fff}
+#player aside{padding-block:20px}
+#liveRows:empty{display:none}
+#player #results{margin-top:auto}
+#baseMode{font-weight:650}
+@media(max-width:660px){#baseMode{padding:7px 10px}#tip{font-size:14px}}
+#theater.practice [data-piece]:not([data-piece="1"],[data-piece="2"]){pointer-events:none;cursor:auto}
+#theater.practice [data-piece="2"]{cursor:ew-resize}
+#theater.practice [data-height],#theater.practice [data-piece="1"] [data-resize]{display:none}
+[hidden]{display:none!important}
+</style></head>
+<body>
+<header><div class="wrap flex"><a class="brand" href="#film"><img alt="" src="assets/mark.svg">Layout Lab</a><nav><a href="#film" id="lessonNav"></a><a href="detail.html#lab" id="labNav"></a><a href="detail.html#quiz" id="quizNav"></a><a href="detail.html#read" id="readNav"></a></nav><button id="lang">English</button><a class="python" id="py">Python ↗</a></div></header>
+<main class="wrap">
+<section id="film">
+<div class="intro"><div><div class="kicker" id="kicker"></div><h1 id="title"></h1></div><p id="tip"></p></div>
+<div class="courseLinks"><button id="baseMode">▶ 播放互动主课</button>
+ <a id="filmFile" href="media/markers.mp4" target="_blank" rel="noopener">播放中文视频 · 06:00 ↗</a>
+ <a id="download" href="media/markers.mp4" download>下载 MP4</a><a href="?challenge=1" id="challengeLink">自主修复挑战 ↗</a><a id="advanced" href="advanced.html">进阶实验 · 24 个矩形 ↗</a></div>
+<div id="player">
+ <div id="theater">
+  <div class="stage-head"><span id="stageTitle"></span><span id="formula"></span></div>
+  <svg id="canvas" viewBox="0 0 820 360" tabindex="0" role="group">
+   <defs><pattern id="stripe" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><rect width="2" height="9" fill="#fff" opacity=".29"/></pattern></defs>
+   <g id="base"></g><g id="art"></g><g id="hits"></g>
+  </svg>
+  <div id="work"><div id="method"></div><div id="steps"></div></div>
+  <div id="subtitles"><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div><div id="caption" role="status">正在载入互动演示… Loading the lesson…</div><div id="second"></div></div></div>
+  <div id="transport">
+   <input type="range" id="seek" min="0" max="1000" value="0">
+   <div class="flex">
+    <button id="play"></button><button id="prev">❮</button><button id="next">❯</button>
+    <span id="clock"></span><select id="speed"><option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+    <button id="cc">CC</button><button id="mute"></button><button id="full">⛶</button>
+   </div>
+  </div>
+  <div id="controls"><label><span id="pickLabel"></span><select id="pick"></select></label><label><span id="widthLabel"></span><select id="width"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label><span id="gapLabel"></span><select id="gap"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><button id="again"></button><button id="defaultRun"></button><span id="message"></span></div>
+ </div>
+ <aside>
+  <div class="flex"><h2 id="outline"></h2><span id="count"></span></div>
+  <div id="chapters"></div><p id="guidance"></p><div id="practice" hidden><button id="hint"></button><button id="demo"></button><p id="clue"></p></div>
+  <div id="results"><div class="eyebrow" id="liveTitle"></div><div id="numbers" aria-live="polite"></div><div id="liveRows"></div></div>
+  <div class="flex actions"><button id="undo"></button><button id="reset"></button><button id="jump"></button></div>
+ </aside>
+</div>
+<div class="courseLinks extra"><b id="extras">拓展练习</b><a id="long" href="detail.html">完整例题与规则推导 ↗</a>
+<a id="exerciseLink" href="?challenge=1">自主修复挑战 ↗</a></div>
+<details id="script"><summary id="scriptTitle"></summary><div id="lines"></div></details>
+</section>
+<section class="block"><h2 id="challenge"></h2><div id="articles"></div></section>
+</main>
+<footer><div class="wrap flex"><span>Layout Lab　/　FanqinZeng</span><a href="#film" id="back"></a></div></footer>
+</body></html>

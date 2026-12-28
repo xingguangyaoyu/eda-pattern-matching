@@ -1,0 +1,137 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:10.168
+Look at this tiny layout: five shapes spread across three layers. Metal one in blue, metal two in rose, and a via in green.
+
+2
+00:00:10.508 --> 00:00:17.684
+Before we can check whether the via is properly enclosed, or how layers combine, we need to answer a simpler question.
+
+3
+00:00:18.024 --> 00:00:23.976
+Which shapes on different layers actually overlap? Those pairs are called multi-layer interactions.
+
+4
+00:00:25.166 --> 00:00:34.070
+Every shape is an axis-aligned rectangle on a named layer. A, B and D are on M1. C is on M2. And V is a via.
+
+5
+00:00:34.410 --> 00:00:43.746
+Shape A spans x from two to ten, and y from two to six. The via V spans x from five to seven, and y from three to five.
+
+6
+00:00:44.086 --> 00:00:53.902
+So V sits inside A. An interaction needs two conditions: the shapes must be on different layers, and their interiors must overlap with positive area.
+
+7
+00:00:54.242 --> 00:01:03.146
+Think of each shape as a filled set of points. The boundary is not interior, so shapes that only share an edge or a corner do not interact.
+
+8
+00:01:04.336 --> 00:01:14.488
+To test overlap, compare the intervals on each axis. The overlap on x starts at the larger of the two left edges, and ends at the smaller of the two right edges.
+
+9
+00:01:14.828 --> 00:01:21.356
+It is real only if the start is strictly less than the end. Then run exactly the same test on y.
+
+10
+00:01:21.696 --> 00:01:31.584
+For A and V: x overlaps from five to seven, and y overlaps from three to five. Two by two gives an overlap area of four square units.
+
+11
+00:01:31.924 --> 00:01:40.516
+But overlap on one axis is not enough. A and C share x from four to ten, yet A ends at y six and C starts at y eight.
+
+12
+00:01:40.856 --> 00:01:54.872
+No y overlap, no interaction. And touching is not overlapping: D ends at y eight, exactly where C begins — their x-ranges are apart too, but even with shared x the overlap height would be zero.
+
+13
+00:01:55.212 --> 00:02:00.636
+So the test uses strict inequalities: a zero-height touch is rejected.
+
+14
+00:02:00.976 --> 00:02:09.304
+A quick way to remember it: overlap on x, overlap on y, and the intersection must have positive width and positive height.
+
+15
+00:02:10.494 --> 00:02:18.942
+Layer identity matters. A and B both live on M1, so their pair is excluded, even if their rectangles overlapped.
+
+16
+00:02:19.282 --> 00:02:26.698
+Same-layer relationships belong to spacing, width, or merge checks, not to multi-layer interactions.
+
+17
+00:02:27.038 --> 00:02:36.614
+Among five shapes there are ten possible pairs, but only seven are cross-layer candidates. And only one, A with V, truly overlaps.
+
+18
+00:02:36.954 --> 00:02:43.722
+The output is simply a list of pairs: shapes A and V, layers M1 and VIA.
+
+19
+00:02:44.062 --> 00:02:50.302
+So when you scan the five shapes, cross out every pair that shares a layer before you even look at coordinates.
+
+20
+00:02:51.492 --> 00:03:00.828
+Checking every pair works for five shapes. For a million shapes, it does not. A sweep line turns the problem into a walk from left to right.
+
+21
+00:03:01.168 --> 00:03:11.008
+Create two events per shape: enter at its left edge, leave at its right edge. The active set holds the shapes whose x-interval covers the current position.
+
+22
+00:03:11.348 --> 00:03:16.172
+When a shape enters, test it only against active shapes on different layers.
+
+23
+00:03:16.512 --> 00:03:23.664
+Watch the starter. A enters at two. C enters at four, so we test A against C: y fails.
+
+24
+00:03:24.004 --> 00:03:30.628
+V enters at five. We test V against A, a hit, and V against C: y fails again.
+
+25
+00:03:30.968 --> 00:03:38.000
+B enters at eleven, active with C: y fails. D enters at eighteen, when nothing else is active.
+
+26
+00:03:38.340 --> 00:03:46.980
+Four tests instead of ten pairs. The sweep never misses an interaction, because two shapes can overlap only if they are active at the same time.
+
+27
+00:03:47.320 --> 00:03:57.400
+If an enter and a leave share the same x coordinate, process the leave first, so shapes that only touch at that boundary are never treated as overlapping.
+
+28
+00:03:58.590 --> 00:04:06.630
+An interaction is a candidate, not a violation. A and V are supposed to overlap; that is how a via connects to metal.
+
+29
+00:04:06.970 --> 00:04:14.770
+Downstream checks consume these pairs. Enclosure checks measure the margin between via and metal on every side.
+
+30
+00:04:15.110 --> 00:04:24.302
+For A and V, the enclosure margins are three, three, one and one — valid for M1, but V has no M2 cover at all.
+
+31
+00:04:24.642 --> 00:04:32.082
+Layered Boolean operations combine overlapping regions. And multi-patterning checks look for conflicts on the same layer.
+
+32
+00:04:32.422 --> 00:04:42.454
+Three pitfalls: don't include same-layer pairs, don't test only one axis or only centers, and don't use less-than-or-equal when edges touch.
+
+33
+00:04:42.794 --> 00:04:50.066
+So remember: different layers, strict overlap on both axes. Find the candidates first, then judge them.
+
+34
+00:04:50.406 --> 00:04:57.822
+In the studio, run the pairwise scan, inspect the A–V region, and then try the sweep line yourself.

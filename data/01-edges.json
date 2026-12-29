@@ -1,0 +1,26 @@
+{
+  "id": "01-edges",
+  "num": "01",
+  "mode": "stage-embed",
+  "kicker": { "zh": "试点重制 · 几何与边记录", "en": "PILOT REBUILD · GEOMETRY & EDGES" },
+  "title": { "zh": "边与多边形（边记录提取）", "en": "Edges & Polygons (Edge Records)" },
+  "goal": { "zh": "把轴对齐矩形拆成底/顶/左/右 4 条带归属与层名的边记录，重点掌握紧贴双矩形为何输出 8 条而非 7 条。", "en": "Decompose rectangles into 4 owner/layer-tagged edge records and see why touching edges stay separate (8, not 7)." },
+  "byline": { "zh": "统一双语配音 · 讲解思路与共享边反例改编自 Su3037 (Lab 02, MIT)", "en": "Unified bilingual narration · Pedagogy & counterexample adapted from Su3037 (Lab 02, MIT)" },
+  "chips": [
+    { "k": { "zh": "风格", "en": "Style" }, "v": { "zh": "paper-ink 矢量", "en": "paper-ink SVG" } },
+    { "k": { "zh": "音色", "en": "Voices" }, "v": { "zh": "统一双语", "en": "Unified pair" } },
+    { "k": { "zh": "反例", "en": "Trap" }, "v": { "zh": "共享边 = 8", "en": "Shared = 8" } }
+  ],
+  "originUrl": "https://github.com/Su3037/pattern-matching-lesson02-edges",
+  "repoUrl": "https://github.com/Su3037/pattern-matching-lesson02-edges",
+  "author": "Su3037 (rebuilt in paper-ink)",
+  "license": { "zh": "MIT · 署名改编", "en": "MIT · Adapted" },
+  "stageEmbed": {
+    "src": {
+      "zh": "lessons/01-edges/index.html?lang=zh",
+      "en": "lessons/01-edges/index.html?lang=en"
+    },
+    "embedCss": "css/unified-embed.css",
+    "minH": 700
+  }
+}

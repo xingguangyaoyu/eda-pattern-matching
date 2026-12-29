@@ -1,0 +1,100 @@
+/* Shared embed shim for ALL unified course-lesson-pack lessons inside compaction-studio-v2.
+ * Strips duplicate inner topbar/hero so our single canonical topic shell owns header/hero/footer,
+ * while keeping our unified paper-ink 960x640 stage, direct-manipulation lab, and quiz intact! */
+html.ctc-embed header.topbar,
+html.ctc-embed section.hero {
+  display: none !important;
+}
+html.ctc-embed body {
+  background: transparent !important;
+}
+html.ctc-embed #watch.band-dark {
+  background: transparent !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+html.ctc-embed #watch.band-dark > .wrap {
+  max-width: none !important;
+  padding: 0 !important;
+}
+html.ctc-embed #lab.wrap,
+html.ctc-embed #quiz-section.wrap {
+  max-width: none !important;
+  padding: 26px 28px !important;
+  margin-top: 24px !important;
+  background: #fcfcf8 !important;
+  border: 1px solid #d7e0d6 !important;
+  border-radius: 14px !important;
+  box-sizing: border-box !important;
+}
+html.ctc-embed #quiz-section.wrap {
+  margin-bottom: 12px !important;
+}
+html.ctc-embed .lab-card {
+  background: #ffffff !important;
+  border-color: #d7e0d6 !important;
+}
+html.ctc-embed .lab-metrics .kpi {
+  background: #ffffff;
+  border: 1px solid #dce3da;
+  border-radius: 7px;
+  padding: 7px 10px;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+}
+html.ctc-embed .lab-metrics .kpi b {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  color: #112320;
+}
+html.ctc-embed .lab-metrics .kpi span {
+  font-size: 11px;
+  color: #5c706a;
+}
+html.ctc-embed .lab-metrics .kpi.ok b { color: #1e6b4a; }
+html.ctc-embed .lab-metrics .kpi.bad b { color: #a63a2c; }
+html.ctc-embed .lab-metrics .kpi.warn b { color: #b45309; }
+html.ctc-embed .ctc-embed-stage,
+html.ctc-embed .player {
+  box-shadow: 0 18px 46px -28px rgba(15, 33, 30, 0.55);
+}
+html.ctc-embed .quiz-item {
+  border-top: 1px solid #e6eae2 !important;
+  padding: 14px 0 !important;
+}
+html.ctc-embed .quiz-item:first-child {
+  border-top: 0 !important;
+}
+html.ctc-embed .quiz-opts button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin: 7px 0 0;
+  padding: 9px 13px;
+  border: 1px solid #d7e0d6;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #243b36;
+  cursor: pointer;
+}
+html.ctc-embed .quiz-opts button.is-ok {
+  background: #e8f4ed;
+  border-color: #9ccdb4;
+  color: #1e6b4a;
+  font-weight: 600;
+}
+html.ctc-embed .quiz-opts button.is-bad {
+  background: #fbece8;
+  border-color: #e3b3a9;
+  color: #a63a2c;
+}
+html.ctc-embed .quiz-fb {
+  margin: 9px 0 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 13.5px;
+}
+html.ctc-embed .quiz-fb.ok { background: #e8f4ed; color: #1e6b4a; }
+html.ctc-embed .quiz-fb.bad { background: #fbece8; color: #a63a2c; }

@@ -1,0 +1,23 @@
+{
+  "id": "03-region",
+  "num": "03",
+  "mode": "stage-embed",
+  "kicker": { "zh": "统一重制 · 区域宽度规则", "en": "UNIFIED REBUILD · MIN WIDTH" },
+  "title": { "zh": "单层区域与最小宽度", "en": "Single-Layer Region & Min Width" },
+  "goal": { "zh": "辨清面积大不等于够宽：用最短边 min(w, h) 捕获细长线违规，并按金属层查独立规则表。", "en": "Verify shortest side min(w, h) rather than area, and apply independent thresholds per metal layer." },
+  "byline": { "zh": "统一双语配音 · 讲解思路改编自 Capeur (Lab 04)", "en": "Unified bilingual narration · Adapted from Capeur (Lab 04)" },
+  "chips": [
+    { "k": { "zh": "风格", "en": "Style" }, "v": { "zh": "paper-ink 矢量", "en": "paper-ink SVG" } },
+    { "k": { "zh": "音色", "en": "Voices" }, "v": { "zh": "统一双语", "en": "Unified pair" } },
+    { "k": { "zh": "误区", "en": "Trap" }, "v": { "zh": "面积法漏检", "en": "Area check" } }
+  ],
+  "originUrl": "https://github.com/capeur/eda-pattern_matching-module-lab4",
+  "repoUrl": "https://github.com/capeur/eda-pattern_matching-module-lab4",
+  "author": "Capeur (rebuilt in paper-ink)",
+  "license": { "zh": "课程署名改编", "en": "Course attribution" },
+  "stageEmbed": {
+    "src": { "zh": "lessons/03-region/index.html?lang=zh", "en": "lessons/03-region/index.html?lang=en" },
+    "embedCss": "css/unified-embed.css",
+    "minH": 700
+  }
+}

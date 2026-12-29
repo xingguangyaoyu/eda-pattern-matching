@@ -1,0 +1,26 @@
+{
+  "id": "09-hotspot",
+  "num": "09",
+  "mode": "stage-embed",
+  "kicker": { "zh": "基准标杆 · 热点与对称签名", "en": "ANCHOR BENCHMARK · D4 HOTSPOTS" },
+  "title": { "zh": "版图热点匹配与 D4 规范签名", "en": "Hotspot Detection & D4 Signatures" },
+  "goal": { "zh": "掌握平移归零、D4 八种对称规范签名、两阶段粗筛哈希 + 精确 XOR，以及近似匹配 IoU 阈值 τ 的漏报/误报权衡。", "en": "Master origin normalization, D4 canonical signatures, two-stage coarse hashing + exact XOR, and IoU tolerance trade-offs." },
+  "byline": { "zh": "统一双语配音 · 课程原创基准（xingguangyaoyu）", "en": "Unified bilingual narration · Original benchmark (xingguangyaoyu)" },
+  "chips": [
+    { "k": { "zh": "风格", "en": "Style" }, "v": { "zh": "paper-ink 矢量", "en": "paper-ink SVG" } },
+    { "k": { "zh": "音色", "en": "Voices" }, "v": { "zh": "统一双语", "en": "Unified pair" } },
+    { "k": { "zh": "实验", "en": "Lab" }, "v": { "zh": "D4 对齐工作台", "en": "D4 align lab" } }
+  ],
+  "originUrl": "https://github.com/xingguangyaoyu/eda-pattern-matching-lesson10",
+  "repoUrl": "https://github.com/xingguangyaoyu/eda-pattern-matching-lesson10",
+  "author": "xingguangyaoyu",
+  "license": { "zh": "作者原创基准", "en": "Original benchmark" },
+  "stageEmbed": {
+    "src": {
+      "zh": "lessons/09-hotspot/index.html?lang=zh",
+      "en": "lessons/09-hotspot/index.html?lang=en"
+    },
+    "embedCss": "css/unified-embed.css",
+    "minH": 700
+  }
+}

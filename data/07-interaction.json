@@ -1,0 +1,23 @@
+{
+  "id": "07-interaction",
+  "num": "07",
+  "mode": "stage-embed",
+  "kicker": { "zh": "统一重制 · 跨层候选筛选", "en": "UNIFIED REBUILD · INTERACTION" },
+  "title": { "zh": "多层交互与异层候选对", "en": "Cross-Layer Interaction Candidates" },
+  "goal": { "zh": "同时满足异层与严格内点重叠（ox > 0 且 oy > 0），从 10 对组合中精准筛出 3 对真实跨层交互。", "en": "Filter 10 shape pairs down to 3 true cross-layer candidates by excluding same-layer and edge-touching pairs." },
+  "byline": { "zh": "统一双语配音 · 候选过滤思路改编自 stephQ-lab", "en": "Unified bilingual narration · Adapted from stephQ-lab" },
+  "chips": [
+    { "k": { "zh": "风格", "en": "Style" }, "v": { "zh": "paper-ink 矢量", "en": "paper-ink SVG" } },
+    { "k": { "zh": "音色", "en": "Voices" }, "v": { "zh": "统一双语", "en": "Unified pair" } },
+    { "k": { "zh": "排除", "en": "Filter" }, "v": { "zh": "同层/擦边", "en": "Same/Touch" } }
+  ],
+  "originUrl": "https://github.com/yongfu-li/eda-learning/issues/91",
+  "repoUrl": "https://github.com/yongfu-li/eda-learning/issues/91",
+  "author": "stephQ-lab (rebuilt in paper-ink)",
+  "license": { "zh": "课程署名改编", "en": "Course attribution" },
+  "stageEmbed": {
+    "src": { "zh": "lessons/07-interaction/index.html?lang=zh", "en": "lessons/07-interaction/index.html?lang=en" },
+    "embedCss": "css/unified-embed.css",
+    "minH": 700
+  }
+}

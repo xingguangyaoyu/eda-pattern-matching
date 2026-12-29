@@ -1,0 +1,23 @@
+{
+  "id": "05-forensic",
+  "num": "05",
+  "mode": "stage-embed",
+  "kicker": { "zh": "统一重制 · 报告签核审计", "en": "UNIFIED REBUILD · FORENSICS" },
+  "title": { "zh": "报告复核与伪造清单侦探", "en": "Forensic DRC Report Audit" },
+  "goal": { "zh": "跳过重复入门，直接审计一份 3 条违规报告：抓出重复 #2、误报 #3 与最致命的漏报缺陷 A–B。", "en": "Audit a flawed signoff report to catch duplicate #2, false positive #3, and the silent missed A–B defect." },
+  "byline": { "zh": "统一双语配音 · 审计思路改编自 GateUltra (Lesson 06)", "en": "Unified bilingual narration · Adapted from GateUltra (Lesson 06)" },
+  "chips": [
+    { "k": { "zh": "风格", "en": "Style" }, "v": { "zh": "paper-ink 矢量", "en": "paper-ink SVG" } },
+    { "k": { "zh": "音色", "en": "Voices" }, "v": { "zh": "统一双语", "en": "Unified pair" } },
+    { "k": { "zh": "融合", "en": "Fused" }, "v": { "zh": "审计清单", "en": "Audit table" } }
+  ],
+  "originUrl": "https://github.com/GateUltra/pattern-matching-lesson6",
+  "repoUrl": "https://github.com/GateUltra/pattern-matching-lesson6",
+  "author": "GateUltra (rebuilt in paper-ink)",
+  "license": { "zh": "课程署名改编", "en": "Course attribution" },
+  "stageEmbed": {
+    "src": { "zh": "lessons/05-forensic/index.html?lang=zh", "en": "lessons/05-forensic/index.html?lang=en" },
+    "embedCss": "css/unified-embed.css",
+    "minH": 700
+  }
+}

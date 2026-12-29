@@ -163,9 +163,9 @@ body.ctc-no-scroll { overflow: hidden; }
 
 /* ---------------- Locked dark stage band (ALL lessons) ---------------- */
 .ctc-band-dark {
-  background: linear-gradient(180deg, var(--ctc-stage-a) 0%, var(--ctc-stage-b) 100%);
+  background: linear-gradient(180deg, var(--ctc-stage-a) 0, var(--ctc-stage-b) 560px, var(--ctc-bg) 560px, var(--ctc-bg) 100%);
   padding: 20px 0 24px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 0;
 }
 .ctc-player {
   background: var(--ctc-paper); border: 1px solid rgba(255, 255, 255, 0.14);
@@ -234,8 +234,8 @@ body.ctc-no-scroll { overflow: hidden; }
 .ctc-note-item { margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--ctc-amber-soft); border-left: 3px solid var(--ctc-amber); font-size: 13px; color: var(--ctc-ink-soft); }
 .ctc-side-foot { padding: 8px 14px; border-top: 1px solid var(--ctc-line-soft); background: #f4f6f1; font-size: 11px; color: var(--ctc-muted); }
 
-/* Stage-embed mode (locked dark band around real-time animated stage) */
-.ctc-embed-stage { border-radius: var(--ctc-radius); overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.14); background: var(--ctc-stage-a); }
+/* Stage-embed mode (dark band sits cleanly behind player; lab/quiz float on light paper) */
+.ctc-embed-stage { border-radius: var(--ctc-radius); overflow: visible; border: 0; background: transparent; }
 .ctc-stage-iframe, .ctc-lab-iframe { width: 100%; border: 0; display: block; background: transparent; }
 
 /* Fullscreen + mobile pseudo-fullscreen */

@@ -1,0 +1,23 @@
+{
+  "id": "08-boolean",
+  "num": "08",
+  "mode": "stage-embed",
+  "kicker": { "zh": "统一重制 · 布尔残差证明", "en": "UNIFIED REBUILD · BOOLEANS" },
+  "title": { "zh": "分层布尔与 AND-NOT 残差证明", "en": "Layered Booleans & AND-NOT Proof" },
+  "goal": { "zh": "掌握 AND/OR/XOR/AND-NOT 四类运算，用红斜线残差 area(VIA \\ M) == 0 给出零缺口覆盖证明。", "en": "Apply AND/OR/XOR/AND-NOT and prove legal coverage via hatched residual area(VIA \\ M) == 0." },
+  "byline": { "zh": "统一双语配音 · 布尔运算思路改编自 thy031 (Boolean Lab)", "en": "Unified bilingual narration · Adapted from thy031 (Boolean Lab)" },
+  "chips": [
+    { "k": { "zh": "风格", "en": "Style" }, "v": { "zh": "paper-ink 矢量", "en": "paper-ink SVG" } },
+    { "k": { "zh": "音色", "en": "Voices" }, "v": { "zh": "统一双语", "en": "Unified pair" } },
+    { "k": { "zh": "融合", "en": "Fused" }, "v": { "zh": "红斜线残差", "en": "Error hatch" } }
+  ],
+  "originUrl": "https://github.com/thy031/pattern_boolean",
+  "repoUrl": "https://github.com/thy031/pattern_boolean",
+  "author": "thy031 (rebuilt in paper-ink)",
+  "license": { "zh": "课程署名改编", "en": "Course attribution" },
+  "stageEmbed": {
+    "src": { "zh": "lessons/08-boolean/index.html?lang=zh", "en": "lessons/08-boolean/index.html?lang=en" },
+    "embedCss": "css/unified-embed.css",
+    "minH": 700
+  }
+}

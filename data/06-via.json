@@ -1,0 +1,26 @@
+{
+  "id": "06-via",
+  "num": "06",
+  "mode": "stage-embed",
+  "kicker": { "zh": "试点重制 · 多层规则与透视", "en": "PILOT REBUILD · MULTI-LAYER VIA" },
+  "title": { "zh": "多层过孔包围（M1 / VIA / M2）", "en": "Multi-Layer Via Enclosure (M1 / VIA / M2)" },
+  "goal": { "zh": "融合 2D ↔ 2.5D 叠层透视，用四个有符号裕量 (L, R, B, T) 分别校验 M1 与 M2 对过孔的包围，拆解负裕量与相切边 B=0 反例。", "en": "Toggle 2D/2.5D layer stacks and compute four signed margins (L, R, B, T) on both M1 and M2 to catch negative and flush-edge violations." },
+  "byline": { "zh": "统一双语配音 · 叠层透视与包围思路改编自 muranfei (Lab 07)", "en": "Unified bilingual narration · Stack view & pedagogy adapted from muranfei (Lab 07)" },
+  "chips": [
+    { "k": { "zh": "风格", "en": "Style" }, "v": { "zh": "paper-ink 矢量", "en": "paper-ink SVG" } },
+    { "k": { "zh": "音色", "en": "Voices" }, "v": { "zh": "统一双语", "en": "Unified pair" } },
+    { "k": { "zh": "融合", "en": "Fused" }, "v": { "zh": "2.5D 叠层", "en": "2.5D peek" } }
+  ],
+  "originUrl": "https://github.com/muranfei/multi-layer-via-lab07",
+  "repoUrl": "https://github.com/muranfei/multi-layer-via-lab07",
+  "author": "muranfei (rebuilt in paper-ink)",
+  "license": { "zh": "课程署名改编", "en": "Course attribution" },
+  "stageEmbed": {
+    "src": {
+      "zh": "lessons/06-via/index.html?lang=zh",
+      "en": "lessons/06-via/index.html?lang=en"
+    },
+    "embedCss": "css/unified-embed.css",
+    "minH": 700
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "02-edge-pair",
+  "num": "02",
+  "mode": "stage-embed",
+  "kicker": { "zh": "统一重制 · 同层间距规则", "en": "UNIFIED REBUILD · MIN SPACING" },
+  "title": { "zh": "单层边对与最小间距", "en": "Same-Layer Edge Pairs & Min Space" },
+  "goal": { "zh": "只配对同层、相对且正投影重叠严格大于 0 的边对，拦截对角相错 A–C 误报并验证 gap == min_space 压线通过。", "en": "Pair only same-layer opposite edges with positive projection overlap to block diagonal false positives." },
+  "byline": { "zh": "统一双语配音 · 讲解思路改编自 Capeur (Lab 03)", "en": "Unified bilingual narration · Adapted from Capeur (Lab 03)" },
+  "chips": [
+    { "k": { "zh": "风格", "en": "Style" }, "v": { "zh": "paper-ink 矢量", "en": "paper-ink SVG" } },
+    { "k": { "zh": "音色", "en": "Voices" }, "v": { "zh": "统一双语", "en": "Unified pair" } },
+    { "k": { "zh": "反例", "en": "Trap" }, "v": { "zh": "斜向 A–C", "en": "Diagonal A–C" } }
+  ],
+  "originUrl": "https://github.com/capeur/eda-pattern_matching-module-lab3",
+  "repoUrl": "https://github.com/capeur/eda-pattern_matching-module-lab3",
+  "author": "Capeur (rebuilt in paper-ink)",
+  "license": { "zh": "课程署名改编", "en": "Course attribution" },
+  "stageEmbed": {
+    "src": { "zh": "lessons/02-edge-pair/index.html?lang=zh", "en": "lessons/02-edge-pair/index.html?lang=en" },
+    "embedCss": "css/unified-embed.css",
+    "minH": 700
+  }
+}

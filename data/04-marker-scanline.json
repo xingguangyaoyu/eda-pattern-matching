@@ -1,0 +1,23 @@
+{
+  "id": "04-marker-scanline",
+  "num": "04",
+  "mode": "stage-embed",
+  "kicker": { "zh": "补齐空缺 · 扫描线与标记", "en": "GAP CLOSURE · SWEEP-LINE" },
+  "title": { "zh": "扫描线与违规标记（Marker）", "en": "Sweep-Line Active Set & Markers" },
+  "goal": { "zh": "用 x1 + min_space 退场窗口维护活跃集合，把比较次数从 6 降至 2，并吐出规范可审计 Marker。", "en": "Maintain an active set with halo close events x1 + min_space and emit canonical auditable markers." },
+  "byline": { "zh": "统一双语配音 · 扫描线思路改编自 FanqinZeng (Lesson 05, MIT)", "en": "Unified bilingual narration · Adapted from FanqinZeng (Lesson 05, MIT)" },
+  "chips": [
+    { "k": { "zh": "风格", "en": "Style" }, "v": { "zh": "paper-ink 矢量", "en": "paper-ink SVG" } },
+    { "k": { "zh": "音色", "en": "Voices" }, "v": { "zh": "统一双语", "en": "Unified pair" } },
+    { "k": { "zh": "融合", "en": "Fused" }, "v": { "zh": "琥珀扫描线", "en": "Sweep line" } }
+  ],
+  "originUrl": "https://github.com/FanqinZeng/ead-Pattern-matching-Lesson5",
+  "repoUrl": "https://github.com/FanqinZeng/ead-Pattern-matching-Lesson5",
+  "author": "FanqinZeng (rebuilt in paper-ink)",
+  "license": { "zh": "MIT · 署名改编", "en": "MIT · Adapted" },
+  "stageEmbed": {
+    "src": { "zh": "lessons/04-marker-scanline/index.html?lang=zh", "en": "lessons/04-marker-scanline/index.html?lang=en" },
+    "embedCss": "css/unified-embed.css",
+    "minH": 700
+  }
+}
